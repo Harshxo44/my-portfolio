@@ -1,3 +1,4 @@
+import { TabConnectionToast } from "./TabConnectionToast";
 import { Navigation } from "./Navigation";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
@@ -14,14 +15,17 @@ import { ArchiveSection } from "./ArchiveSection";
 import { CommandPalette } from "./CommandPalette";
 import { CursorSystem } from "./CursorSystem";
 
+import { DeveloperDetails } from "./DeveloperDetails";
+
 export function EditorialPortfolio() {
   return (
     <div className="editorial-site">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
       <CursorSystem />
       <CommandPalette />
       
-      <main id="top">
+      <main id="main-content" tabIndex={-1}><span id="top" />
         <HeroSection />
         <SignaturePosterSection />
 
@@ -58,6 +62,8 @@ export function EditorialPortfolio() {
       </main>
 
       <Footer />
+      <DeveloperDetails />
+      <TabConnectionToast />
     </div>
   );
 }

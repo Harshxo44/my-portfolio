@@ -22,18 +22,18 @@ export const PROFILE: ProfileData = {
   role: "Computer Science Engineering Student",
   institution: "Parul University / Vadodara, India",
   location: "Vadodara, India",
-  email: "harshsharmag98@gmail.com",
+  email: "harshsharmag99@gmail.com",
   github: "https://github.com/Harshxo44",
   linkedin: "https://www.linkedin.com/in/harshxo44/",
   instagram: "https://www.instagram.com/harshh.ok/",
-  resumePdf: "/resume/Harsh_Final_Resume.pdf",
+  resumePdf: "/resume/Harsh_SharmaCvv.pdf",
   bioIntro: `I'm Harsh Sharma — a Computer Science Engineering student who gets curious about almost everything I haven't tried yet. I like exploring new technologies, chasing unfamiliar problems, and turning ideas into things I can actually build.`,
   personalPhilosophy: `What keeps me moving is simple: learn something today that I couldn't do yesterday, then use it to build something better tomorrow.`,
   handwrittenLine: `— curious about what's next.`,
   aboutStatement: `I don't want to stop exploring what's next.`,
-  aboutDetails: `I'm naturally curious about unfamiliar ideas, technologies and opportunities. I like trying things I haven't done before, figuring out how they work, and learning through the process — even when things don't go as planned.
+  aboutDetails: `I'm a final-year Computer Science Engineering student at Parul University (2027 expected), focused on Python, machine learning, NLP and speech AI. I build useful applications that connect intelligent pipelines with reliable backend systems.
 
-What keeps me fascinated by building is progress: learning something today that I couldn't do yesterday, and using it to build something better tomorrow.`,
+As founder of Code-Forge, I deliver client software and workflow automation. During my virtual AI/ML internship at CodSoft, I built classification models for customer churn, fraud detection and movie genres. I keep learning by turning unfamiliar ideas into working products.`,
 };
 
 export interface ResumeVariant {
@@ -48,8 +48,8 @@ export const RESUME_VARIANTS: ResumeVariant[] = [
   {
     title: "Official Engineering Resume",
     role: "Full-Stack & CS Engineering",
-    filename: "Harsh_Final_Resume.pdf",
-    path: "/resume/Harsh_Final_Resume.pdf",
+    filename: "Harsh_SharmaCvv.pdf",
+    path: "/resume/Harsh_SharmaCvv.pdf",
     format: "PDF",
   },
   {

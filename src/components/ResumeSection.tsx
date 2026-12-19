@@ -17,7 +17,7 @@ export function ResumeSection() {
         <div className="section-heading">
           <h2>Resume &amp; <em>Certifications.</em></h2>
           <p>
-            Official academic credentials, role-tailored resumes, and verified software engineering capabilities.
+            Education, professional experience, and role-tailored resumes.
           </p>
         </div>
       </motion.div>
@@ -31,31 +31,45 @@ export function ResumeSection() {
             </div>
             <div>
               <h3>HARSH SHARMA</h3>
-              <p className="resume-subtitle">Computer Science Engineering Student</p>
+              <p className="resume-subtitle">AI/ML Engineer &amp; Python Developer</p>
             </div>
           </div>
 
           <p className="resume-bio">
-            Official engineering resume detailing Computer Science coursework at Parul University, AI/ML pipeline implementations, backend systems development, and cloud credentials.
+            Final-year B.Tech CSE student at Parul University, building machine learning models, NLP applications, speech AI pipelines, and backend systems. Seeking AI/ML engineer and AI application developer opportunities.
           </p>
 
           <div className="resume-bullets">
             <div className="bullet-item">
               <CheckCircle2 size={16} className="bullet-icon" />
-              <span>B.Tech Computer Science &amp; Engineering @ Parul University</span>
+              <span>B.Tech Computer Science &amp; Engineering · Parul University · 2023–2027 (expected)</span>
             </div>
             <div className="bullet-item">
               <CheckCircle2 size={16} className="bullet-icon" />
-              <span>AWS Certified Cloud Practitioner</span>
+              <span>Python, NLP, speech recognition &amp; text-to-speech</span>
             </div>
             <div className="bullet-item">
               <CheckCircle2 size={16} className="bullet-icon" />
-              <span>IBM Java Developer &amp; Deep Learning Credentials</span>
+              <span>DubAI Studio: AI video dubbing with Faster Whisper, XTTS v2 &amp; Demucs</span>
             </div>
             <div className="bullet-item">
               <CheckCircle2 size={16} className="bullet-icon" />
-              <span>Full-Stack &amp; AI Pipeline Engineering Experience</span>
+              <span>Velora: connected vehicle platform prototype with Spring Boot, Kotlin &amp; BLE</span>
             </div>
+          </div>
+
+          <div className="resume-experience">
+            <h4>Professional experience</h4>
+            <article>
+              <h5>Founder &amp; CEO / Full-Stack Developer · Code-Forge</h5>
+              <p className="resume-experience-date">April 2026 – Present · Independent venture</p>
+              <p>Delivering custom software for paying clients, from technical planning and architecture to development. Building full-stack applications, AI/ML integrations, and workflow automation; client projects include EstateOps and Velora.</p>
+            </article>
+            <article>
+              <h5>AI/ML Intern · CodSoft</h5>
+              <p className="resume-experience-date">June – July 2026 · Virtual · 1 month</p>
+              <p>Built customer churn and credit card fraud classifiers, plus movie-genre classification using TF-IDF and Logistic Regression. Packaged notebooks, Python scripts, and saved models for reproducible execution.</p>
+            </article>
           </div>
 
           <div className="resume-actions-row">
@@ -70,7 +84,7 @@ export function ResumeSection() {
             <a
               className="editorial-button"
               href={PROFILE.resumePdf}
-              download="Harsh_Final_Resume.pdf"
+              download="Harsh_SharmaCvv.pdf"
             >
               <Download size={15} /> DOWNLOAD MAIN RESUME
             </a>

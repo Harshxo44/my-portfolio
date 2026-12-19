@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
-import profilePhoto from "@/Assets/profile photo.jpg";
-import photoOne from "@/Assets/1 image.jpg";
-import photoTwo from "@/Assets/2.jpg";
-import photoThree from "@/Assets/3.jpg";
+import profilePhoto from "@/Assets/profile photo.webp";
+import photoOne from "@/Assets/1 image.webp";
+import photoTwo from "@/Assets/2.webp";
+import photoThree from "@/Assets/3.webp";
 
 export function AboutSection() {
   const reduceMotion = useReducedMotion();
@@ -108,7 +108,7 @@ export function AboutSection() {
               whileHover={reduceMotion ? undefined : { y: -6, rotate: -2 }}
             >
               <div className="snapshot-frame snapshot-photo-frame">
-                <img src={photoOne} alt="Harsh Sharma enjoying a rainy evening" />
+                <img loading="lazy" decoding="async" src={photoOne} alt="Harsh Sharma enjoying a rainy evening" />
                 <span className="snapshot-number">01</span>
               </div>
               <span>finding ideas in unexpected places</span>
@@ -119,7 +119,7 @@ export function AboutSection() {
               whileHover={reduceMotion ? undefined : { y: -6, rotate: 3 }}
             >
               <div className="snapshot-frame snapshot-photo-frame">
-                <img src={photoTwo} alt="Harsh Sharma smiling in a playful costume" />
+                <img loading="lazy" decoding="async" src={photoTwo} alt="Harsh Sharma smiling in a playful costume" />
                 <span className="snapshot-number">02</span>
               </div>
               <span>keeping the work human and playful</span>
@@ -130,7 +130,7 @@ export function AboutSection() {
               whileHover={reduceMotion ? undefined : { y: -6, rotate: -3 }}
             >
               <div className="snapshot-frame snapshot-photo-frame">
-                <img src={photoThree} alt="Harsh Sharma taking a quiet pause outdoors" />
+                <img loading="lazy" decoding="async" src={photoThree} alt="Harsh Sharma taking a quiet pause outdoors" />
                 <span className="snapshot-number">03</span>
               </div>
               <span>taking the long way to the next idea</span>

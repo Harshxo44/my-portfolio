@@ -2,6 +2,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 import { ArrowUpRight, Mail, Github, Linkedin, Instagram } from "lucide-react";
 
+import { copyEmail } from "@/lib/interactions";
+
 export function ContactSection() {
   const reduceMotion = useReducedMotion();
 
@@ -25,6 +27,7 @@ export function ContactSection() {
         </p>
 
         <div className="contact-actions">
+          <button className="editorial-button" onClick={copyEmail}>COPY EMAIL</button>
           <a
             className="editorial-button editorial-button-dark contact-main-btn"
             href={`mailto:${PROFILE.email}`}

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -7,17 +7,12 @@ import { HeroInterfaceVisual } from "./HeroInterfaceVisual";
 
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    // Normalize coordinates to range [-1, 1]
-    const normX = (clientX / innerWidth) * 2 - 1;
-    const normY = (clientY / innerHeight) * 2 - 1;
-    setMousePos({ x: normX, y: normY });
-  }, [reduceMotion]);
+  const heroRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => heroRef.current?.classList.toggle('universe-paused', !entry.isIntersecting));
+    if (heroRef.current) observer.observe(heroRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
@@ -25,9 +20,10 @@ export function HeroSection() {
 
   return (
     <section
+      ref={heroRef}
       id="home"
       className="editorial-hero notebook-theme"
-      onMouseMove={handleMouseMove}
+
     >
       <div className="hero-noise" aria-hidden="true" />
       <div className="paper-backdrop paper-backdrop-left" aria-hidden="true" />
@@ -46,8 +42,8 @@ export function HeroSection() {
           transition={{ duration: 0.6 }}
         >
           <span className="hero-note-pin" />
-          <span className="hero-kicker">COMPUTER SCIENCE ENGINEERING STUDENT</span>
-          <span className="hero-note-line">personal workbench &amp; system log</span>
+          <span className="hero-kicker">HARSH SHARMA</span>
+          <span className="hero-note-line">Software Engineer | Python Developer | AI/ML Enthusiast</span>
         </motion.div>
 
         {/* Editorial Headline */}
@@ -77,7 +73,7 @@ export function HeroSection() {
             {PROFILE.bioIntro}
           </p>
           <p className="hero-philosophy">
-            {PROFILE.personalPhilosophy}
+            Building reliable software, AI-powered applications, and useful products.
           </p>
         </motion.div>
 
@@ -85,6 +81,7 @@ export function HeroSection() {
         <p className="handwritten-line">{PROFILE.handwrittenLine}</p>
 
         {/* CTA Actions */}
+        <p className="primary-skills">Python · React.js · Django</p>
         <div className="hero-actions">
           <button
             className="editorial-button editorial-button-dark"
@@ -110,7 +107,7 @@ export function HeroSection() {
       <HeroInterfaceVisual />
 
       {/* Interactive Hand-Drawn Doodles with Cursor Parallax */}
-      <HeroDoodles mouseX={mousePos.x} mouseY={mousePos.y} />
+      <HeroDoodles />
     </section>
   );
 }

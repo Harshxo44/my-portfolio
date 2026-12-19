@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
+import { ThemeToggle } from "./DeveloperDetails";
+
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -52,19 +54,21 @@ export function Navigation() {
         </a>
       </nav>
 
+      <ThemeToggle />
       {/* Mobile Menu Toggle Button */}
       <button
         className="mobile-menu-toggle"
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         aria-label="Toggle navigation menu"
         aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-navigation"
       >
         {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-drawer">
+        <div id="mobile-navigation" className="mobile-nav-drawer" onKeyDown={e => { if(e.key === "Escape") { setMobileMenuOpen(false); document.querySelector<HTMLButtonElement>(".mobile-menu-toggle")?.focus(); } }}>
           <div className="mobile-system-tag">00 / PERSONAL SYSTEM</div>
           <nav>
             {navItems.map((item) => (

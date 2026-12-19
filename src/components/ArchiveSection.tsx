@@ -5,7 +5,7 @@ import { PROFILE, RESUME_VARIANTS, CERTIFICATIONS } from "@/data/profile";
 export function ArchiveSection() {
   const reduceMotion = useReducedMotion();
   const files = [
-    { label: "PRIMARY RESUME", name: "Harsh_Final_Resume.pdf", path: PROFILE.resumePdf, type: "PDF" },
+    { label: "PRIMARY RESUME", name: "Harsh_SharmaCvv.pdf", path: PROFILE.resumePdf, type: "PDF" },
     ...RESUME_VARIANTS.slice(1, 3).map((resume) => ({ label: resume.role.toUpperCase(), name: resume.filename, path: resume.path, type: resume.format })),
     ...CERTIFICATIONS.slice(0, 3).map((certificate) => ({ label: certificate.issuer.toUpperCase(), name: certificate.title, path: certificate.pdf || "#", type: "CERTIFICATE" })),
   ];
