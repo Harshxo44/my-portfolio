@@ -6,7 +6,7 @@ const MESSAGES = [
   '> personal.system is still running.',
   '> welcome back, explorer.',
 ];
-const LOST_TITLE = '⚠ connection lost...';
+const LOST_TITLE = 'connection lost...';
 
 export function TabConnectionToast() {
   const [message, setMessage] = useState('');
@@ -14,6 +14,11 @@ export function TabConnectionToast() {
 
   useEffect(() => {
     let originalTitle = document.title;
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    const originalIcon = favicon?.getAttribute('href');
+    const restoreIcon = () => {
+      if (favicon && originalIcon) favicon.setAttribute('href', originalIcon);
+    };
     let away = false;
     let hiddenAt = 0;
     let lastNotice = -Infinity;
@@ -26,6 +31,7 @@ export function TabConnectionToast() {
         hiddenAt = performance.now();
         originalTitle = document.title;
         document.title = LOST_TITLE;
+        favicon?.setAttribute('href', '/favicon-offline.svg');
         clearTimeout(dismissTimer.current);
         setMessage('');
         return;
@@ -33,6 +39,7 @@ export function TabConnectionToast() {
       if (document.visibilityState !== 'visible' || !away) return;
       away = false;
       document.title = originalTitle;
+      restoreIcon();
       const now = performance.now();
       // Ignore accidental flicks and keep rapid returns from producing a toast storm.
       if (now - hiddenAt < 500 || now - lastNotice < 4000) return;
@@ -47,6 +54,7 @@ export function TabConnectionToast() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       clearTimeout(dismissTimer.current);
       if (away && document.title === LOST_TITLE) document.title = originalTitle;
+      restoreIcon();
     };
   }, []);
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <title>Connection lost — offline dinosaur</title>
+  <rect width="64" height="64" rx="10" fill="#141b1d"/>
+  <path d="M34 10h22v18H42v6h10v6h-6v-4h-6v10h-6v8h6v4H28V46h-6v12H12v-4h6V42h-6v-6H8V22h6v8h6v4h8V18h6z" fill="#f4e9d7"/>
+  <path d="M40 14h4v4h-4z" fill="#141b1d"/>
+  <path d="M44 24h12v4H44z" fill="#cf583e"/>
+</svg>
