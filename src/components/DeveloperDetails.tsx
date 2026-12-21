@@ -1,3 +1,4 @@
+import { TerminalWalker } from "./doodles/TerminalWalker";
 import { useEffect, useRef, useState } from 'react';
 import { Terminal, Sun, Moon } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
@@ -25,7 +26,10 @@ export function DeveloperDetails() {
   const answers: Record<string,string> = { help: 'Commands: help, about, skills, projects, contact, clear', about: 'Harsh Sharma — Software Engineer, Python Developer & AI/ML Enthusiast. B.Tech CSE at Parul University; founder of Code-Forge.', skills: 'Python · React.js · Django · NLP · Speech AI · Spring Boot · SQL', projects: 'Explore DubAI Studio, EstateOps and Velora in the Projects section.', contact: PROFILE.email };
   return <>
     <button className="terminal-launch" onClick={() => setOpen(true)} aria-label="Open developer terminal"><Terminal size={19}/></button>
-    <Dialog open={open} onOpenChange={setOpen}><DialogContent className="developer-terminal"><DialogTitle>harsh / terminal</DialogTitle><DialogDescription>Explore my work. Type help for commands.</DialogDescription><div className="terminal-output" role="log">{lines.map((line,i) => <p key={i}>{line}</p>)}</div><form onSubmit={e => { e.preventDefault(); const command = input.trim().toLowerCase(); if(command === 'clear') setLines([]); else setLines(previous => [...previous.slice(-30), `> ${input}`, answers[command] || 'Unknown command. Type help.']); setInput(''); }}><label htmlFor="terminal-input">Command</label><input id="terminal-input" autoComplete="off" value={input} onChange={e => setInput(e.target.value)}/><button type="submit">Run</button></form></DialogContent></Dialog>
+    <Dialog open={open} onOpenChange={setOpen}><DialogContent className="developer-terminal walker-dialog">
+      <TerminalWalker />
+      <div className="terminal-body"><DialogTitle>harsh / terminal</DialogTitle><DialogDescription>Explore my work. Type help for commands.</DialogDescription><div className="terminal-output" role="log">{lines.map((line,i) => <p key={i}>{line}</p>)}</div><form onSubmit={e => { e.preventDefault(); const command = input.trim().toLowerCase(); if(command === 'clear') setLines([]); else setLines(previous => [...previous.slice(-30), `> ${input}`, answers[command] || 'Unknown command. Type help.']); setInput(''); }}><label htmlFor="terminal-input">Command</label><input id="terminal-input" autoComplete="off" value={input} onChange={e => setInput(e.target.value)}/><button type="submit">Run</button></form></div>
+    </DialogContent></Dialog>
     <div className={`portfolio-toast ${message ? 'visible' : ''}`} role="status">{message}</div>
   </>;
 }

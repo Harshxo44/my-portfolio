@@ -1,3 +1,4 @@
+import { ImpactWord } from "./doodles/FightImpact";
 import { PROFILE } from "@/data/profile";
 import { Github, Linkedin, Instagram, Mail, ArrowUp } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
@@ -14,7 +15,7 @@ export function Footer() {
   return (
     <footer className="editorial-footer">
       <span className="footer-brand">
-        HARSH SHARMA / AI · ML · FULL-STACK ENGINEERING · SYSTEMS
+        <ImpactWord target="contact">HARSH SHARMA</ImpactWord> / AI · ML · FULL-STACK ENGINEERING · SYSTEMS
       </span>
 
       <div className="footer-links">

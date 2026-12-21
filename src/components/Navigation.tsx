@@ -1,3 +1,4 @@
+import { NotebookCat } from "./doodles/NotebookCat";
 import { useState, useEffect } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -54,6 +55,7 @@ export function Navigation() {
         </a>
       </nav>
 
+      <NotebookCat blocked={mobileMenuOpen} />
       <ThemeToggle />
       {/* Mobile Menu Toggle Button */}
       <button

@@ -1,0 +1,158 @@
+.sketch-page, .sketch-console { position:relative; min-width:0; }
+.sketch-console { z-index:4; --pen:#a9ceff; }
+[data-theme="light"] .sketch-console, .sketch-page { --pen:#233f80; }
+.editorial-hero button.sketch {
+  position:absolute;
+  color:var(--pen);
+  padding:0;
+  border:0;
+  background:none;
+  min-width:44px;
+  min-height:44px;
+  touch-action:manipulation;
+}
+.sketch span, .sketch svg { display:block; width:100%; overflow:visible; }
+.sketch .ink-depth {
+  translate:calc(var(--pen-x,0px) * .35) calc(var(--pen-y,0px) * .35);
+  transition:translate .7s cubic-bezier(.2,.8,.2,1.35), scale .3s, color .25s;
+}
+.sketch:is(:hover,:focus-visible) .ink-depth { scale:1.09; color:var(--hero-orange); }
+.sketch:focus-visible { outline:2px dashed currentColor; outline-offset:4px; }
+.ink-replay { animation:trick .65s ease; }
+.editorial-hero .sketch-laptop.orbit-center {
+  width:106px; height:90px; left:52px; top:60px;
+  color:var(--pen)!important; background:transparent!important;
+}
+.tech-wheel { position:absolute; inset:0; animation:orbit-drift 60s linear infinite; pointer-events:none; }
+.tech-satellite {
+  position:absolute; width:44px; height:44px; margin:-22px;
+  display:grid; place-items:center; color:var(--pen);
+  animation:orbit-drift 60s linear infinite reverse;
+}
+.tech-satellite .orbit-node { inset:0; display:grid; place-items:center; padding:0; }
+.tech-satellite svg { width:28px; background:var(--hero-panel); border-radius:35%; }
+.tech-satellite .orbit-node svg { width:35px; transition:scale .2s; }
+.tech-satellite .orbit-node:is(:hover,:focus-visible) svg { scale:1.14; }
+.orbital-system:is(:hover,:focus-within) :is(.tech-wheel,.tech-satellite) { animation-play-state:paused; }
+.signal-rays { animation:signal-pulse 2.4s ease-in-out infinite; }
+@keyframes trick { 42% { transform:translateY(-24%) rotate(-13deg); } 75% { transform:scale(1.1,.9); } }
+
+
+
+.sketch-console { container-type:inline-size; }
+@container (max-width: 430px) {
+  .orbital-stage .orbital-system { scale:.72; }
+}
+@media(max-width:900px) {
+  .editorial-hero .hero-copy .hero-headline { font-size:clamp(2.8rem,13vw,6.5rem); }
+}
+@media(max-width:390px) {
+  .editorial-hero.notebook-theme { padding-inline:14px; }
+  .editorial-hero .hero-copy { padding-inline:16px; }
+}
+.reduce-motion .sketch .ink-depth { translate:none; scale:none; }
+@media(prefers-reduced-motion:reduce) {
+  .sketch .ink-depth { translate:none; scale:none; }
+}
+
+.hero-copy .shadow-stage {
+  display:block;
+  position:relative;
+  z-index:1;
+  width:clamp(155px,17vw,280px);
+  margin:clamp(10px,1.2vw,22px) 0 -1.25vw;
+}
+.shadow-stage button {
+  display:block;
+  width:100%;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.sketch-page .crimson-fighter {
+  position:absolute;
+  bottom:1%;
+  right:0;
+  width:min(45%,320px);
+  border:0;
+  padding:0;
+  background:none;
+  touch-action:manipulation;
+}
+.crimson-fighter svg { display:block; width:100%; overflow:visible; }
+.crimson-fighter:focus-visible { outline:2px dashed #ad4227; outline-offset:4px; }
+@media(max-width:400px) {
+  .sketch-page .crimson-fighter { width:43%; }
+}
+.shadow-stage svg { display:block; width:100%; overflow:visible; }
+.shadow-stage button:focus-visible { outline:2px dashed #974426; }
+@media(max-width:900px) {
+  .hero-copy .shadow-stage { width:min(38vw,296px); margin:clamp(8px,3vw,24px) 0 -2.7vw; }
+}
+@media(prefers-reduced-motion:reduce) { .shadow-stage { pointer-events:none; } }
+
+.editorial-site > .scroll-runner {
+  position:fixed;
+  pointer-events:none;
+  top:0;
+  left:0;
+  width:clamp(48px,4.8vw,80px);
+  color:var(--ink);
+  z-index:10;
+  overflow:visible;
+  transition:opacity .35s;
+}
+@media(max-width:900px) {
+  .editorial-site > .scroll-runner { width:36px; }
+  .scroll-runner[data-running="false"] { opacity:0; }
+}
+.reduce-motion .scroll-runner { display:none; }
+@media(prefers-reduced-motion:reduce) {
+  .scroll-runner { display:none; }
+}
+
+.runner-lightning { display:none; }
+.runner-hit .runner-lightning { display:inline; }
+.runner-hit .bolt-channel {
+  stroke-dasharray:1;
+  animation:bolt-arrive 150ms ease-in both;
+}
+.runner-hit .bolt-flash {
+  filter:drop-shadow(0 0 6px #ff174f);
+  animation:bolt-fade 510ms 150ms ease-out both;
+}
+.runner-hit .bolt-discharge { animation:bolt-fade 350ms 150ms ease-out forwards; opacity:0; }
+.runner-hit .bolt-sparks {
+  transform-origin:71px 85px;
+  animation:bolt-scatter 410ms 145ms ease-out both;
+}
+
+@keyframes bolt-arrive { from { stroke-dashoffset:-1; } to { stroke-dashoffset:0; } }
+@keyframes bolt-fade { from { opacity:1; } to { opacity:0; } }
+@keyframes bolt-scatter {
+  from { opacity:0; transform:scale(.15); }
+  12% { opacity:1; }
+  to { opacity:0; transform:scale(1.6); }
+}
+
+.edge-fight { display:none; }
+.runner-battle .edge-fight { display:inline; }
+.edge-rival { color:#21152f; stroke:#21152f; filter:drop-shadow(0 0 2px #ba75ff); }
+.edge-hero { filter:drop-shadow(0 0 1.6px var(--paper)); }
+.runner-battle .edge-aura {
+  transform-origin:0 0;
+  animation:edge-embers .24s ease-in-out infinite alternate;
+}
+@keyframes edge-embers { to { transform:skewX(-8deg) scaleY(1.12); } }
+.card-ring, .dealer, .deal-attack, .bone-spirit, .bone-claw { display:none; }
+.runner-bottom :is(.card-ring,.dealer,.deal-attack),
+.runner-summon :is(.bone-spirit,.bone-claw) { display:inline; }
+:is(.runner-bottom,.runner-summon) :is(.violet-sword,.edge-aura,.phantom-face),
+.runner-bottom .edge-rival .edge-secondary { display:none; }
+.runner-bottom .edge-rival { color:#49434a; stroke:#221c21; filter:drop-shadow(0 0 1.5px #ffd787); }
+.runner-summon .edge-rival { color:#d5d6db; stroke:#44334e; filter:drop-shadow(0 0 2px #ff7e86); }
+.runner-summon .bone-flare { transform-origin:8px -102px; animation:edge-embers .18s infinite alternate; }
+.blood-scythe, .runner-reaper .violet-sword, .runner-reaper .edge-rival .edge-secondary { display:none; }
+.runner-reaper .blood-scythe { display:inline; }
+.runner-reaper .edge-rival { filter:drop-shadow(0 0 2px #ff4859); }
+.runner-reaper .edge-aura { fill:#e61b42; }

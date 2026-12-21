@@ -1,5 +1,7 @@
+import { useCatSounds } from "./CatSounds";
 import { useState } from 'react';
 export function HeroDoodles() {
+const { enabled, toggle } = useCatSounds();
 const [selected,setSelected]=useState('');const [seen,setSeen]=useState<string[]>([]);const [dismissed,setDismissed]=useState(false);
 const labels:Record<string,string>={car:'Velora project',headphones:'Listening room',ai:'Neural network',coding:'Focus terminal',exploration:'Explore somewhere new'};
 const activate=(id:string)=>{setSelected(id);setSeen(s=>s.includes(id)?s:[...s,id]);if(id==='coding')document.getElementById('hero-command')?.focus();if(id==='exploration'){const ids=['about','projects','skills','resume'];const el=document.getElementById(ids[Math.floor(Math.random()*ids.length)]);el?.scrollIntoView({behavior:'auto'});if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}};
@@ -16,7 +18,7 @@ return <div className="universe-objects"><div className="object-tray">
           <path d="M20 68c-5 0-9 4-9 9v13c0 5 4 9 9 9h9V68Z" />
           <path d="M100 68c5 0 9 4 9 9v13c0 5-4 9-9 9h-9V68Z" />
           <path d="M29 99c5 8 13 12 23 12M91 99c-5 8-13 12-23 12" strokeDasharray="3 5" />
-          <text x="35" y="44" fill="currentColor" stroke="none" fontSize="9" fontFamily="Courier New, monospace">PLAY</text>
+          <text x="35" y="44" fill="currentColor" stroke="none" fontSize="9" fontFamily="Courier New, monospace">MEOW</text>
         </svg><span>{labels.headphones}</span></button><button className={'universe-object object-ai '+(selected==='ai'?'active':'')} aria-pressed={selected==='ai'} onClick={()=>activate('ai')} aria-label={labels.ai}><svg viewBox="0 0 120 120" className="doodle-svg" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           {/* Handdrawn neural nodes */}
           <circle cx="35" cy="40" r="10" strokeDasharray="100" />
@@ -58,7 +60,7 @@ return <div className="universe-objects"><div className="object-tray">
         </svg><span>{labels.exploration}</span></button></div><div className="object-inspector" aria-live="polite">
 {!selected&&<p>Choose an object. Follow a curiosity.</p>}
 {selected==='car'&&<><h3>Velora / connected vehicle intelligence</h3><p>A prototype with a Spring Boot backend, Android BLE integration and deterministic AI orchestration for vehicle diagnostics.</p><a href="https://github.com/Harshxo44/Velora" target="_blank" rel="noreferrer">Explore the project ↗</a></>}
-{selected==='headphones'&&<><h3>Listening room / paused</h3><p>No audio source is connected.</p><button disabled>Play unavailable</button></>}
+{selected==='headphones'&&<><h3>Cat meows / {enabled ? "on" : "off"}</h3><button type="button" onClick={toggle}>{enabled ? "Mute" : "Enable"} meows</button></>}
 {selected==='ai'&&<><h3>Signal activated / AI &amp; ML</h3><p>Python, NLP, TF-IDF, Random Forest, Logistic Regression, speech recognition and text-to-speech.</p></>}
 {selected==='coding'&&<p>Terminal ready. Type help.</p>}{selected==='exploration'&&<p>A new destination selected.</p>}
 </div>{seen.length>=3&&!dismissed&&<div role="status" className="discovery-achievement">Achievement unlocked: Three curiosities discovered.<button onClick={()=>setDismissed(true)} aria-label="Dismiss discovery achievement">Dismiss ×</button></div>}</div>;

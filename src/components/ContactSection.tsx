@@ -1,3 +1,4 @@
+import { ImpactWord } from "./doodles/FightImpact";
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 import { ArrowUpRight, Mail, Github, Linkedin, Instagram } from "lucide-react";
@@ -19,7 +20,7 @@ export function ContactSection() {
 
         <h2 className="contact-heading">
           LET&apos;S BUILD <br />
-          <em>SOMETHING.</em>
+          <em><ImpactWord target="contact">SOMETHING.</ImpactWord></em>
         </h2>
 
         <p className="contact-copy">

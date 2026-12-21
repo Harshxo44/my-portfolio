@@ -1,3 +1,6 @@
+import { ImpactWord } from "./doodles/FightImpact";
+import { CrimsonFighter } from "./doodles/CrimsonFighter";
+import { ShadowDuel } from "./doodles/ShadowDuel";
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -23,6 +26,16 @@ export function HeroSection() {
       ref={heroRef}
       id="home"
       className="editorial-hero notebook-theme"
+      onPointerMove={event => {
+        if (reduceMotion || event.pointerType !== "mouse" || document.documentElement.classList.contains("reduce-motion")) return;
+        const style = event.currentTarget.style;
+        style.setProperty("--pen-x", (event.clientX / window.innerWidth - .5) * 24 + "px");
+        style.setProperty("--pen-y", (event.clientY / window.innerHeight - .5) * 20 + "px");
+      }}
+      onPointerLeave={event => {
+        event.currentTarget.style.removeProperty("--pen-x");
+        event.currentTarget.style.removeProperty("--pen-y");
+      }}
 
     >
       <div className="hero-noise" aria-hidden="true" />
@@ -47,20 +60,24 @@ export function HeroSection() {
         </motion.div>
 
         {/* Editorial Headline */}
+        <ShadowDuel />
+        <div className="sketch-page">
         <motion.h1
           className="hero-headline"
           initial={reduceMotion ? false : { opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="headline-heavy">ideas</span>
+          <span className="headline-heavy"><ImpactWord target="ideas">ideas</ImpactWord></span>
           <br />
           <span className="headline-heavy">into</span>
           <br />
           <span className="headline-heavy">useful</span>
           <br />
-          <span className="headline-serif">systems.</span>
+          <span className="headline-serif"><ImpactWord target="systems">systems.</ImpactWord></span>
         </motion.h1>
+          <CrimsonFighter />
+        </div>
 
         {/* Personal Intro Copy */}
         <motion.div
@@ -104,7 +121,9 @@ export function HeroSection() {
         </div>
       </div>
 
-      <HeroInterfaceVisual />
+      <div className="sketch-console">
+        <HeroInterfaceVisual />
+      </div>
 
       {/* Interactive Hand-Drawn Doodles with Cursor Parallax */}
       <HeroDoodles />

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/globals.css";
+@import "./styles/sketchbook.css";
 
 :root {
   font-family: Arial, Helvetica, sans-serif;

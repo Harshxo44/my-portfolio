@@ -1,3 +1,4 @@
+import { TechOrbit } from "./doodles/Sketch";
 import { useEffect, useState, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { PROFILE } from '@/data/profile';
@@ -17,7 +18,7 @@ export function HeroInterfaceVisual() {
   return <aside ref={root} className="workstation" aria-label="Interactive developer workstation">
     <div className="workstation-bar"><span>PERSONAL.SYSTEM / 01</span><span className="online-dot">● {step===4?'ONLINE':'INITIALIZING'}</span></div>
     <div className="orbital-stage" onPointerMove={e=>{if(reduced||e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--orbit-x',`${(e.clientX-r.left-r.width/2)*.025}px`);e.currentTarget.style.setProperty('--orbit-y',`${(e.clientY-r.top-r.height/2)*.025}px`);}} onPointerLeave={e=>{e.currentTarget.style.setProperty('--orbit-x','0px');e.currentTarget.style.setProperty('--orbit-y','0px')}}>
-      <div className="orbital-system">{['CURIOSITY','EXPERIMENTATION','BUILDING'].map((name,i)=><div key={name} className={`orbit orbit-${['one','two','three'][i]}`}><button className="orbit-node" aria-label={name} onClick={()=>setStage(name)}>•</button></div>)}<button className="orbit-center" aria-label="SHIPPING" onClick={()=>setStage('SHIPPING')}>⌘</button><pre>{'    . : * : .\n  :   { }   :\n  *  /___\\  *\n  :  ideas  :\n    · : ·'}</pre></div><span className="orbit-caption">IDEAS ↔ SYSTEMS / SIGNAL ACTIVE</span>
+      <TechOrbit onActivate={setStage} /><span className="orbit-caption">IDEAS ↔ SYSTEMS / SIGNAL ACTIVE</span>
     </div>
     <p className="stage-description" role="status">{stage} / {stages[stage]}</p><div className="boot-lines" aria-label="System initialization">{boot.map((line,i)=><p key={line} style={{visibility:i<step?'visible':'hidden'}}>{line}</p>)}</div>
     <div className="workstation-history" role="log" aria-label="Terminal responses">{history.map((line,i)=><p key={i}>{line}</p>)}</div>

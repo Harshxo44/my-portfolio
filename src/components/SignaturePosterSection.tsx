@@ -1,66 +1,51 @@
-import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { InkClock } from "./doodles/InkClock";
+import "../styles/identity-poster.css";
 
-const posterStack = ["REACT", "NEXT.JS", "JAVA", "SPRING BOOT", "PYTHON", "AI", "ESP32", "OBD-II"];
+const posterStack = ["React", "Next.js", "Java", "Spring Boot", "Python", "AI", "ESP32", "OBD-II"];
 
 export function SignaturePosterSection() {
-  const reduceMotion = useReducedMotion();
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-
-  const handlePointerMove = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    setPointer({
-      x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
-      y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 2,
-    });
-  }, [reduceMotion]);
-
+  const reduced = useReducedMotion();
   return (
-    <section className="poster-section" onMouseMove={handlePointerMove} aria-labelledby="poster-title">
-      <div className="poster-intro">
-        <span className="editorial-index">00.1 / SYSTEM IDENTITY</span>
-        <p>Not a photograph. A visual index of the things I build, break, and keep learning.</p>
-      </div>
-
-      <motion.div
-        className="identity-poster"
-        data-cursor="EXPLORE"
-        style={{ "--poster-x": `${pointer.x * 10}px`, "--poster-y": `${pointer.y * 10}px` } as React.CSSProperties}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 24 }}
-        whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <section className="poster-section" aria-labelledby="poster-title">
+      <motion.div className="identity-poster"
+        onPointerMove={event => {
+          if (reduced || event.pointerType !== "mouse") return;
+          const card = event.currentTarget;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--poster-x", (event.clientX - rect.left - rect.width/2)*.016 + "px");
+          card.style.setProperty("--poster-y", (event.clientY - rect.top - rect.height/2)*.025 + "px");
+        }}
+        onPointerLeave={({currentTarget}) => {
+          currentTarget.style.removeProperty("--poster-x");
+          currentTarget.style.removeProperty("--poster-y");
+        }}
+        initial={reduced ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: .6 }}
       >
-        <div className="poster-grid" aria-hidden="true" />
-        <div className="poster-scanline" aria-hidden="true" />
         <div className="poster-topline">
-          <span>HARSH SHARMA / PERSONAL SYSTEM</span>
-          <span>INDIA / 2026</span>
+          <span><b>00.1</b> / System identity</span>
+          <span>India / 2026</span>
         </div>
-        <div className="poster-copy">
-          <span className="poster-kicker">COMPUTER SCIENCE ENGINEER</span>
-          <h2 id="poster-title">
-            <span>HARSH</span>
-            <em>SHARMA</em>
-          </h2>
-          <p>BUILDING <strong>AI</strong> / WEB / SYSTEMS</p>
+        <div className="poster-art">
+          <div className="poster-copy">
+            <p className="poster-kicker">Computer Science Engineer</p>
+            <h2 id="poster-title">
+              <span>Harsh</span>
+              <em>Sharma</em>
+            </h2>
+            <svg className="poster-mark" viewBox="0 0 360 24" fill="none" aria-hidden="true">
+              <path d="M4 19Q151-4 354 8Q207 7 64 21" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+            </svg>
+            <p className="poster-focus">AI <i/> Web <i/> Automotive systems</p>
+          </div>
+          <InkClock />
         </div>
-        <div className="poster-orbit poster-orbit-one" aria-hidden="true" />
-        <div className="poster-orbit poster-orbit-two" aria-hidden="true" />
-        <div className="poster-stack" aria-label="Technology stack">
-          {posterStack.map((item, index) => <span key={item}><b>0{index + 1}</b>{item}</span>)}
-        </div>
-        <div className="poster-terminal">
-          <span>&gt; boot personal.system</span>
-          <span>status: ONLINE</span>
-          <span>focus: AUTOMOTIVE / AI</span>
-          <span>signal: <i>●</i> <i>●</i> <i>●</i></span>
-        </div>
-        <div className="poster-footer">
-          <span>DRIVEMIND / SWAAS / RIDENEST</span>
-          <span>BUILD / TEST / REPEAT</span>
-        </div>
+        <ul className="poster-stack" aria-label="Technology stack">
+          {posterStack.map(item => <li key={item}>{item}</li>)}
+        </ul>
       </motion.div>
     </section>
   );

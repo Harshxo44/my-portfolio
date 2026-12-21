@@ -1,3 +1,5 @@
+import { CatSounds } from "./doodles/CatSounds";
+import { ScrollRunner } from "./doodles/ScrollRunner";
 import { TabConnectionToast } from "./TabConnectionToast";
 import { Navigation } from "./Navigation";
 import { HeroSection } from "./HeroSection";
@@ -19,10 +21,11 @@ import { DeveloperDetails } from "./DeveloperDetails";
 
 export function EditorialPortfolio() {
   return (
-    <div className="editorial-site">
+    <CatSounds><div className="editorial-site">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
       <CursorSystem />
+      <ScrollRunner />
       <CommandPalette />
       
       <main id="main-content" tabIndex={-1}><span id="top" />
@@ -64,6 +67,6 @@ export function EditorialPortfolio() {
       <Footer />
       <DeveloperDetails />
       <TabConnectionToast />
-    </div>
+    </div></CatSounds>
   );
 }

@@ -1,0 +1,63 @@
+/* Keep scrolling inside the box so the hat can extend above its border. */
+[data-slot="dialog-content"].walker-dialog {
+  --walker-height:clamp(74px,17dvh,146px);
+  --panel-height:calc(100dvh - var(--walker-height) - 42px);
+  top:calc(50% + var(--walker-height) / 2);
+  max-height:var(--panel-height);
+  overflow:visible;
+  padding:0;
+  min-width:0;
+}
+.walker-dialog .terminal-body {
+  display:grid;
+  gap:1rem;
+  padding:1.5rem;
+  max-height:calc(var(--panel-height) - 2px);
+  min-width:0;
+  overflow:auto;
+}
+.walker-dialog [cmdk-root] { max-height:calc(var(--panel-height) - 2px); }
+.walker-dialog [cmdk-input-wrapper] { flex:none; padding-right:42px; }
+.walker-track {
+  position:absolute;
+  bottom:100%;
+  inset-inline:3%;
+  height:var(--walker-height);
+  pointer-events:none;
+  container-type:inline-size;
+}
+.walker-stride {
+  height:100%;
+  aspect-ratio:84/150;
+  animation:walker-cross 13.6s linear infinite;
+}
+.walker-stride svg {
+  display:block;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(1px 0 1px #f8eddb) drop-shadow(-1px -1px 1px #f8eddb);
+}
+.walker-foot { transform-origin:42px 126px; animation:walker-step .8s linear infinite; }
+.walker-foot-front { animation-delay:-.4s; }
+.walker-bob { animation:walker-bob .4s ease-in-out infinite; }
+.walker-head { transform-origin:41px 91px; animation:walker-nod .8s ease-in-out infinite alternate; }
+.walker-hat { transform-origin:40px 30px; animation:walker-tip 6.8s ease-in-out infinite; }
+.walker-eye { transform-origin:34px 63px; animation:walker-blink 4s infinite; }
+@keyframes walker-cross {
+  0%,100% { transform:translateX(0) scaleX(1); }
+  47% { transform:translateX(calc(100cqw - 100%)) scaleX(1); }
+  50% { transform:translateX(calc(100cqw - 100%)) scaleX(-1); }
+  97% { transform:translateX(0) scaleX(-1); }
+}
+@keyframes walker-step {
+  0%,100% { transform:translateX(10px); }
+  50% { transform:translateX(-10px); }
+  75% { transform:translateY(-6px) rotate(9deg); }
+}
+@keyframes walker-bob { 50% { transform:translateY(-2.8px); } }
+@keyframes walker-nod { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+@keyframes walker-tip { 84%,100% { transform:none; } 93% { transform:translateY(-6px) rotate(-11deg); } }
+@keyframes walker-blink { 0%,65%,71%,100% { transform:scaleY(1); } 68% { transform:scaleY(.08); } }
+@media(prefers-reduced-motion:reduce) {
+  .walker-track * { animation:none; }
+}
