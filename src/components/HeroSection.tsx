@@ -25,16 +25,6 @@ import { Vinyl, useMusic } from "./doodles/ListeningRoom";
 const reduced = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("reduce-motion");
-function shouldPlay() {
-  try {
-    return (
-      !reduced() && !location.hash && !sessionStorage.getItem("hs-living-1")
-    );
-  } catch {
-    return false;
-  }
-}
-
 export function Runner() {
   return (
     <svg className="ink-runner" viewBox="0 0 60 65" aria-hidden="true">
@@ -132,7 +122,7 @@ function Photograph({ index }: { index: number }) {
 }
 
 export function HeroSection() {
-  const [intro, play] = useState(shouldPlay);
+  const [intro, play] = useState(false);
   const [index, select] = useState(0);
   const [action, act] = useState("");
   const stage = useRef<HTMLElement>(null);
@@ -141,9 +131,6 @@ export function HeroSection() {
   useStage(stage);
   useEffect(() => {
     if (!intro) return;
-    try {
-      sessionStorage.setItem("hs-living-1", "1");
-    } catch {}
     const skip = () => play(false);
     const timer = setTimeout(skip, 2900);
     window.addEventListener("keydown", skip);

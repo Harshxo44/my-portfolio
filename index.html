@@ -7,6 +7,7 @@
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Harsh Sharma</title>
+      <link rel="stylesheet" href="/src/styles/loader.css" />
       <link rel="preload" href="/src/Assets/anton.woff2" as="font" type="font/woff2" crossorigin>
       <link rel="preload" href="/src/Assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
       <link rel="preload" as="image" imagesrcset="/src/Assets/frames/portrait-480.webp 480w, /src/Assets/frames/portrait-960.webp 960w" imagesizes="(max-width:760px) 75vw, 40vw" fetchpriority="high">
@@ -14,6 +15,38 @@
     </head>
 
     <body>
+      <template id="reel-template">
+        <div id="first-reel">
+          <div class="tracks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <strong>HARSH SHARMA</strong>
+          <button type="button">Skip intro ↗</button>
+        </div>
+      </template>
+      <script>
+        // Start on first paint while the application downloads.
+        (() => {
+          if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+              document.documentElement.classList.contains("reduce-motion")) return;
+          try {
+            if (sessionStorage.getItem("hs-first-reel")) return;
+            sessionStorage.setItem("hs-first-reel", "1");
+          } catch { return; }
+
+          const reel = document.getElementById("reel-template").content.firstElementChild;
+          const events = new AbortController();
+          const timer = setTimeout(finish, 950);
+          function finish() {
+            clearTimeout(timer);
+            events.abort();
+            reel.remove();
+          }
+          reel.addEventListener("click", finish, {signal: events.signal});
+          for (const type of ["keydown", "scroll", "wheel", "touchmove"]) {
+            window.addEventListener(type, finish, {passive: true, signal: events.signal});
+          }
+          document.body.prepend(reel);
+        })();
+      </script>
       <div id="root"></div>
       <script type="module" src="/src/main.tsx"></script>
     </body>

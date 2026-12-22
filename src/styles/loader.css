@@ -1,0 +1,76 @@
+/* This runs before React mounts. Each track shares the same 12-frame image. */
+#first-reel {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #171213;
+  color: #fff4e6;
+  cursor: pointer;
+  animation: reel-exit 150ms 800ms both;
+}
+#first-reel .tracks {
+  position: absolute;
+  inset: -20% -12%;
+  transform: rotate(-8deg);
+  opacity: .78;
+}
+#first-reel .tracks i {
+  display: block;
+  height: 33.333%;
+  box-sizing: border-box;
+  width: calc(100% + 115vh);
+  background: #171213 url("../Assets/filmstrip.webp") left center / auto 100% repeat-x;
+  border-block: clamp(5px, 1vh, 10px) dashed #b8a691;
+  animation: reel-slide 950ms cubic-bezier(.12,.6,.25,1) both;
+}
+#first-reel .tracks i:nth-child(2) {
+  background-position: -134vh center;
+  animation-name: reel-back;
+}
+#first-reel .tracks i:nth-child(3) { background-position: -268vh center; }
+#first-reel strong {
+  position: relative;
+  display: block;
+  font: 400 min(12vw,22vh)/1.16 Anton, Impact, sans-serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  padding: .11em .26em;
+  border-block: .025em solid #fff1dc;
+  background: #bd3526;
+  box-shadow: 0 0 0 5px #bd3526, 0 8px 26px #17080066;
+  animation: reel-title 570ms 160ms both;
+}
+#first-reel button {
+  position: absolute;
+  right: 5vw;
+  bottom: max(4vh,env(safe-area-inset-bottom));
+  border: 1px solid #fff8;
+  background: #110e0ee6;
+  color: inherit;
+  min-height: 44px;
+  padding: 0 18px;
+  font: 12px monospace;
+  cursor: pointer;
+}
+@keyframes reel-slide { from {transform:translateX(-105vh)} to {transform:translateX(0)} }
+@keyframes reel-back { from {transform:translateX(0)} to {transform:translateX(-105vh)} }
+@keyframes reel-title {
+  from {transform:scale(2.2);opacity:0}
+  35% {transform:scale(.95);opacity:1}
+  to {transform:scale(1)}
+}
+@keyframes reel-exit { from {clip-path:inset(0)} to {clip-path:inset(50% 0);visibility:hidden} }
+@media (prefers-reduced-motion:reduce) { #first-reel {display:none} }
+#first-reel .tracks i:nth-child(n+4) { display:none; }
+@media (max-aspect-ratio: 4/5) {
+  #first-reel .tracks { inset:-10% -20%; }
+  #first-reel .tracks i { height:20%; }
+  #first-reel .tracks i:nth-child(n+4) { display:block; }
+  #first-reel .tracks i:nth-child(2) { background-position:-52vh center; }
+  #first-reel .tracks i:nth-child(3) { background-position:-104vh center; }
+  #first-reel .tracks i:nth-child(4) { background-position:-156vh center; animation-name:reel-back; }
+  #first-reel .tracks i:nth-child(5) { background-position:-36vh center; }
+}
