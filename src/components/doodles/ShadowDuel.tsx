@@ -1,6 +1,6 @@
 import { impact } from "./FightImpact";
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+
 
 // Time, hip x/y, shoulder lean, grip x/y, weapon angle, rear/front foot x, lift.
 // Both actors use the same local coordinates, reflected across the clash point.
@@ -86,24 +86,32 @@ function Fighter({ mirrored = false }) {
 
 export function ShadowDuel() {
   const scene = useRef<SVGSVGElement>(null);
-  const visible = useInView(scene);
-  const reduced = useReducedMotion();
+  const [visible,show]=useState(false);
+  useEffect(()=>{const io=new IntersectionObserver(([e])=>show(e.isIntersecting));io.observe(scene.current!);return ()=>io.disconnect()},[]);
   const [paused, setPaused] = useState(false);
   const clock = useRef(0);
   useEffect(() => {
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     const [left, right, burst] = Array.from(scene.current!.children) as SVGGElement[];
     const attack = rig(left, spear), counter = rig(right, scythe);
-    let frame = 0, previous = 0, previousTime = 0;
+    let rest=0, frame = 0, previous = 0, previousTime = 0;
     function draw(now: number) {
-      const still = reduced || document.documentElement.classList.contains("reduce-motion");
+      const still = document.hidden || reduced.matches || document.documentElement.classList.contains("reduce-motion");
       if (previous && !still) clock.current += Math.min(now-previous, 50)/1000;
       previous = now;
-      const t = still ? 0 : clock.current % 6.3;
+      if (clock.current >= 6.3) {
+        clock.current=0;
+        previous=0;
+        previousTime=0;
+        rest=window.setTimeout(restart, 14000);
+        return;
+      }
+      const t = still ? 0 : clock.current;
       attack(t);
       counter(t);
       const hit = t >= 4.97 ? 4.97 : t >= 2.94 ? 2.94 : 1.68;
       if (previous && visible && !paused && !still && previousTime < hit && t >= hit && t-hit < .1) {
-        impact(scene.current!, "ideas", hit === 4.97);
+        if(hit===4.97 && scene.current!.closest('[data-mode="hat"]')) impact(scene.current!, "ideas", true);
       }
       previousTime = t;
       const age = (t-hit)/.32;
@@ -111,14 +119,16 @@ export function ShadowDuel() {
       burst.setAttribute("transform", `translate(${hit === 2.94 ? 103 : 155} 59) scale(${.6+age})`);
       if (visible && !paused && !still) frame = requestAnimationFrame(draw);
     }
-    const restart = () => { cancelAnimationFrame(frame); previous = 0; draw(0); };
+    const restart = () => { clearTimeout(rest); cancelAnimationFrame(frame); previous = 0; draw(0); };
     const replay = () => {clock.current = 0; setPaused(false); restart()};
+    reduced.addEventListener("change", restart);
+    document.addEventListener("visibilitychange",restart);
     window.addEventListener("replay-duel", replay);
     const observer = new MutationObserver(restart);
     observer.observe(document.documentElement, {attributes:true, attributeFilter:["class"]});
     restart();
-    return () => { window.removeEventListener("replay-duel", replay); observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [paused, reduced, visible]);
+    return () => { clearTimeout(rest);reduced.removeEventListener("change",restart);document.removeEventListener("visibilitychange",restart); window.removeEventListener("replay-duel", replay); observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [paused, visible]);
 
   return <div className="shadow-stage">
     <button type="button" className="shadow-duel" aria-label="Pause shadow duel" aria-pressed={paused}

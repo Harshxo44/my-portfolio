@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { PhotoReel } from "./PhotoReel";
+import { useCallback, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { frames } from "@/data/frames";
@@ -6,6 +7,8 @@ import { PROFILE } from "@/data/profile";
 import { Runner } from "./HeroSection";
 
 export function Life() {
+  const [reel, show] = useState(false);
+  const close = useCallback(() => show(false), []);
   const [index, select] = useState(0);
   const [moved, move] = useState(-1);
   const lightbox = useRef<HTMLDialogElement>(null);
@@ -19,6 +22,10 @@ export function Life() {
       <span className="editorial-index">06 / CAMERA ROLL</span>
       <h2>Life outside the terminal.</h2>
       <p>Some moments made it to Instagram. Some just made me who I am.</p>
+      <button className="play-reel" onClick={() => show(true)}>
+        ▷ Play photo reel
+      </button>
+      {reel && <PhotoReel finish={close} />}
       <div className="prints">
         {frames.map((frame, i) => (
           <motion.button

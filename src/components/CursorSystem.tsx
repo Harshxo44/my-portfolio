@@ -1,22 +1,56 @@
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export function CursorSystem() {
-  const reduceMotion = useReducedMotion();
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [label, setLabel] = useState("");
-
+  const cursor = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
-    const move = (event: MouseEvent) => {
-      setPosition({ x: event.clientX, y: event.clientY });
-      const target = event.target as HTMLElement;
-      setLabel(target.closest("a, button, [data-cursor]")?.getAttribute("data-cursor") || "");
+    const dot = cursor.current!;
+    const media = matchMedia(
+      "(pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    let frame = 0;
+    function move(event: PointerEvent) {
+      const label =
+        (event.target as Element)
+          .closest("a, button, [data-cursor]")
+          ?.getAttribute("data-cursor") || "";
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        dot.style.transform =
+          "translate3d(" + event.clientX + "px," + event.clientY + "px,0)";
+        if (dot.textContent !== label) {
+          dot.textContent = label;
+          dot.classList.toggle("is-active", Boolean(label));
+        }
+      });
+    }
+    function sync() {
+      window.removeEventListener("pointermove", move);
+      dot.hidden =
+        !media.matches ||
+        document.documentElement.classList.contains("reduce-motion");
+      if (!dot.hidden)
+        window.addEventListener("pointermove", move, { passive: true });
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    media.addEventListener("change", sync);
+    sync();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      media.removeEventListener("change", sync);
+      window.removeEventListener("pointermove", move);
     };
-    window.addEventListener("mousemove", move, { passive: true });
-    return () => window.removeEventListener("mousemove", move);
-  }, [reduceMotion]);
-
-  if (reduceMotion) return null;
-  return <div className={`cursor-system ${label ? "is-active" : ""}`} style={{ transform: `translate3d(${position.x}px, ${position.y}px, 0)` }} aria-hidden="true">{label}</div>;
+  }, []);
+  return (
+    <div
+      ref={cursor}
+      className="cursor-system"
+      style={{ transform: "translate3d(-100px,-100px,0)" }}
+      aria-hidden="true"
+    />
+  );
 }

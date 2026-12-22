@@ -85,7 +85,7 @@ export function ScrollRunner() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let lastY = window.scrollY, lastTime = 0, frame = 0;
     let phase = 0, speed = 0, direction = 1;
-    let topArmed = true, bottomArmed = true;
+    let topArmed = false, bottomArmed = true;
     let encounter: { bottom: boolean; start: number } | null = null;
 
     function stopFight() {

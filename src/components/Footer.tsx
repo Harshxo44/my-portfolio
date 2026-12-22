@@ -1,15 +1,15 @@
 import { ImpactWord } from "./doodles/FightImpact";
 import { PROFILE } from "@/data/profile";
 import { Github, Linkedin, Instagram, Mail, ArrowUp } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+
 
 import { notify } from "@/lib/interactions";
 
 export function Footer() {
-  const reduceMotion = useReducedMotion();
+
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("reduce-motion") ? "auto" : "smooth" });
   };
 
   return (

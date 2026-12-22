@@ -53,7 +53,6 @@
     },
     build: {
       target: 'esnext',
-      rollupOptions: { output: { manualChunks: { motion: ['framer-motion'] } } },
       outDir: 'build',
     },
     server: {

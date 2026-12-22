@@ -16,7 +16,7 @@ import {
 import { HeroInterfaceVisual } from "./HeroInterfaceVisual";
 import { HeroDoodles } from "./doodles/HeroDoodles";
 import { frames } from "@/data/frames";
-import { FireScene } from "./HeroSection";
+import { CrimsonFighter } from "./doodles/CrimsonFighter";
 
 const objects = [
   ["Window", Moon, 15, 21, "life"],
@@ -221,7 +221,7 @@ export function Room() {
       <div id="music">
         <HeroDoodles />
       </div>
-      <FireScene />
+      <div className="fire-scene"><CrimsonFighter /></div>
     </section>
   );
 }
