@@ -25,15 +25,15 @@ export const PROFILE: ProfileData = {
   email: "harshsharmag99@gmail.com",
   github: "https://github.com/Harshxo44",
   linkedin: "https://www.linkedin.com/in/harshxo44/",
-  instagram: "https://www.instagram.com/harshh.ok/",
+  instagram: "https://www.instagram.com/noxaell/",
   resumePdf: "/resume/Harsh_SharmaCvv.pdf",
   bioIntro: `I'm Harsh Sharma — a Computer Science Engineering student who gets curious about almost everything I haven't tried yet. I like exploring new technologies, chasing unfamiliar problems, and turning ideas into things I can actually build.`,
   personalPhilosophy: `What keeps me moving is simple: learn something today that I couldn't do yesterday, then use it to build something better tomorrow.`,
   handwrittenLine: `— curious about what's next.`,
   aboutStatement: `I don't want to stop exploring what's next.`,
-  aboutDetails: `I'm a final-year Computer Science Engineering student at Parul University (2027 expected), focused on Python, machine learning, NLP and speech AI. I build useful applications that connect intelligent pipelines with reliable backend systems.
+  aboutDetails: `I grew up in Dahod, Gujarat. Now I’m in Vadodara, finishing my B.Tech in Computer Science Engineering at Parul University. I expect to graduate in 2027. I like reading, writing and asking questions that turn into long detours through code.
 
-As founder of Code-Forge, I deliver client software and workflow automation. During my virtual AI/ML internship at CodSoft, I built classification models for customer churn, fraud detection and movie genres. I keep learning by turning unfamiliar ideas into working products.`,
+I founded Code-Forge to build software for people with a problem to solve. My own questions tend to circle back to cars and AI. What could a car tell me about a warning light? How do you dub a video and keep the rhythm of the original voice?`,
 };
 
 export interface ResumeVariant {
@@ -119,20 +119,20 @@ export const PROOF_IN_PRACTICE: ProofItem[] = [
     category: "AI / ML PIPELINES",
     projects: [
       { title: "DubAI Studio", id: "dubai-studio" },
-      { title: "Swaas", id: "swaas" },
+      { title: "NexusAI", id: "nexusai" },
     ],
   },
   {
     category: "FULL-STACK & MOBILE",
     projects: [
-      { title: "EstateOps (DriveLedger)", id: "estateops" },
+      { title: "DriveLedger", id: "estateops" },
     ],
   },
   {
     category: "SYSTEM DESIGN & AUTOMOTIVE",
     projects: [
-      { title: "DriveMind", id: "drivemind" },
-      { title: "EstateOps (DriveLedger)", id: "estateops" },
+      { title: "Velora", id: "drivemind" },
+      { title: "DriveLedger", id: "estateops" },
     ],
   },
 ];

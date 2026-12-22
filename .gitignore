@@ -3,3 +3,8 @@ dist/
 build/ 
 .env 
 .env.local 
+
+/tmp/frame-tools/
+/tmp/sheet.png
+/tmp/*-small.png
+/tmp/darkcheck.png

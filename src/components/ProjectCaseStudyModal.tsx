@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Project } from "@/data/projects";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Github, ExternalLink, Cpu, CheckCircle2, AlertTriangle, Lightbulb, BookOpen, Layers } from "lucide-react";
@@ -8,11 +9,20 @@ interface ModalProps {
 }
 
 export function ProjectCaseStudyModal({ project, onClose }: ModalProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!project) return;
+    const node = dialog.current!;
+    node.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { node.close(); document.body.style.overflow = overflow; };
+  }, [project]);
   if (!project) return null;
 
   return (
     <AnimatePresence>
-      <div className="case-study-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <dialog ref={dialog} onCancel={onClose} className="case-study-overlay" onClick={onClose} aria-modal="true" aria-labelledby="modal-title">
         <motion.div
           className="case-study-dialog"
           onClick={(e) => e.stopPropagation()}
@@ -122,7 +132,6 @@ export function ProjectCaseStudyModal({ project, onClose }: ModalProps) {
             </div>
           </div>
         </motion.div>
-      </div>
-    </AnimatePresence>
+      </dialog></AnimatePresence>
   );
 }

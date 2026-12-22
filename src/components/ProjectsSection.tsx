@@ -1,3 +1,4 @@
+import { ProjectSketch } from "./ProjectSketch";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PROJECTS, Project } from "@/data/projects";
@@ -27,9 +28,9 @@ export function ProjectsSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="editorial-index">04 / SELECTED WORK</span>
+        <span className="editorial-index">03 / SELECTED WORK</span>
         <div className="section-heading split-heading">
-          <h2>Engineering &amp; <em>Systems Work.</em></h2>
+          <h2>Things I’ve <em>built.</em></h2>
           <p>
             Real applications built with intention. Hover or tap any project to reveal details, then open the complete system case study.
           </p>
@@ -41,10 +42,10 @@ export function ProjectsSection() {
           const isRevealed = revealedProjectId === project.id;
           return (
             <motion.article
-              key={project.id}
+              key={project.id} id={project.id}
               layout
               className={`project-row ${isRevealed ? "is-revealed" : ""}`}
-              onMouseEnter={() => setRevealedProjectId(project.id)}
+              onMouseEnter={() => { if (!document.activeElement?.closest(".project-sketch")) setRevealedProjectId(project.id); }}
             >
               <div
                 className="project-trigger"
@@ -83,6 +84,7 @@ export function ProjectsSection() {
                   animate={{ opacity: 1, height: "auto" }}
                   transition={{ duration: 0.3 }}
                 >
+                  <ProjectSketch project={project}/>
                   <p className="project-detail-text">{project.tagline}</p>
                   
                   <div className="project-stack">

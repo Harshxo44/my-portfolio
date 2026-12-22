@@ -16,7 +16,7 @@ export function ContactSection() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7 }}
       >
-        <span className="editorial-index">07 / CONTACT</span>
+        <span className="editorial-index">09 / CONTACT</span>
 
         <h2 className="contact-heading">
           LET&apos;S BUILD <br />

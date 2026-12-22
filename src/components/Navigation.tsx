@@ -26,10 +26,10 @@ export function Navigation() {
   const navItems = [
     { label: "ABOUT", href: "#about" },
     { label: "SKILLS", href: "#skills" },
-    { label: "TUTORIALS", href: "#tutorials" },
+    { label: "ROOM", href: "#room" },
     { label: "PROJECTS", href: "#projects" },
-    { label: "ARCHIVE", href: "#archive" },
-    { label: "CONTACT", href: "#contact" },
+    { label: "LIFE", href: "#life" },
+    { label: "RESUME", href: "#resume" },
   ];
 
   return (
@@ -41,7 +41,7 @@ export function Navigation() {
       </div>
 
       <div className="nav-center">
-        <span className="editorial-system-label">00 / PERSONAL SYSTEM</span>
+        <span className="editorial-system-label">HARSH SHARMA</span>
       </div>
 
       <nav className="editorial-nav nav-right" aria-label="Primary navigation">
@@ -71,7 +71,7 @@ export function Navigation() {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div id="mobile-navigation" className="mobile-nav-drawer" onKeyDown={e => { if(e.key === "Escape") { setMobileMenuOpen(false); document.querySelector<HTMLButtonElement>(".mobile-menu-toggle")?.focus(); } }}>
-          <div className="mobile-system-tag">00 / PERSONAL SYSTEM</div>
+          <div className="mobile-system-tag">HARSH SHARMA</div>
           <nav>
             {navItems.map((item) => (
               <a

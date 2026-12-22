@@ -26,12 +26,12 @@ export function SignaturePosterSection() {
         transition={{ duration: .6 }}
       >
         <div className="poster-topline">
-          <span><b>00.1</b> / System identity</span>
+          <span><b>08.1</b> / System identity</span>
           <span>India / 2026</span>
         </div>
         <div className="poster-art">
           <div className="poster-copy">
-            <p className="poster-kicker">Computer Science Engineer</p>
+            <p className="poster-kicker">Computer Science Engineering student</p>
             <h2 id="poster-title">
               <span>Harsh</span>
               <em>Sharma</em>

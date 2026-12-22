@@ -1,3 +1,4 @@
+import { ListeningRoom } from "./ListeningRoom";
 import { useCatSounds } from "./CatSounds";
 import { useState } from 'react';
 export function HeroDoodles() {
@@ -60,7 +61,7 @@ return <div className="universe-objects"><div className="object-tray">
         </svg><span>{labels.exploration}</span></button></div><div className="object-inspector" aria-live="polite">
 {!selected&&<p>Choose an object. Follow a curiosity.</p>}
 {selected==='car'&&<><h3>Velora / connected vehicle intelligence</h3><p>A prototype with a Spring Boot backend, Android BLE integration and deterministic AI orchestration for vehicle diagnostics.</p><a href="https://github.com/Harshxo44/Velora" target="_blank" rel="noreferrer">Explore the project ↗</a></>}
-{selected==='headphones'&&<><h3>Cat meows / {enabled ? "on" : "off"}</h3><button type="button" onClick={toggle}>{enabled ? "Mute" : "Enable"} meows</button></>}
+{selected==='headphones'&&<><ListeningRoom/><h3>Cat meows / {enabled ? "on" : "off"}</h3><button type="button" onClick={toggle}>{enabled ? "Mute" : "Enable"} meows</button></>}
 {selected==='ai'&&<><h3>Signal activated / AI &amp; ML</h3><p>Python, NLP, TF-IDF, Random Forest, Logistic Regression, speech recognition and text-to-speech.</p></>}
 {selected==='coding'&&<p>Terminal ready. Type help.</p>}{selected==='exploration'&&<p>A new destination selected.</p>}
 </div>{seen.length>=3&&!dismissed&&<div role="status" className="discovery-achievement">Achievement unlocked: Three curiosities discovered.<button onClick={()=>setDismissed(true)} aria-label="Dismiss discovery achievement">Dismiss ×</button></div>}</div>;

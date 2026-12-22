@@ -1,132 +1,188 @@
+import { useCallback, useEffect, useState } from "react";
+import { ArrowDownRight, Download, Play, SkipForward } from "lucide-react";
+import { PROFILE } from "@/data/profile";
+import { frames } from "@/data/frames";
 import { ImpactWord } from "./doodles/FightImpact";
 import { CrimsonFighter } from "./doodles/CrimsonFighter";
 import { ShadowDuel } from "./doodles/ShadowDuel";
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { PROFILE } from "@/data/profile";
-import { HeroDoodles } from "./doodles/HeroDoodles";
-import { HeroInterfaceVisual } from "./HeroInterfaceVisual";
+
+const portrait = frames.find((f) => f.slug === "portrait")!;
+const reduced = () =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.classList.contains("reduce-motion");
+function shouldPlay() {
+  try {
+    return !reduced() && !location.hash && !sessionStorage.getItem("hs-reel");
+  } catch {
+    return false;
+  }
+}
+
+export function Runner() {
+  return (
+    <svg className="ink-runner" viewBox="0 0 60 65" aria-hidden="true">
+      <circle cx="40" cy="11" r="9" fill="currentColor" />
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+      >
+        <path d="M36 21L23 40 38 44 42 61M23 40L13 53 3 45M15 33L24 22 36 21 44 32 55 24" />
+        <path stroke="#ce432d" d="M37 20Q25 14 18 16T2 12" />
+      </g>
+    </svg>
+  );
+}
+
+function Opening({ finish }: { finish: () => void }) {
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("hs-reel", "1");
+    } catch {}
+    const timer = window.setTimeout(finish, reduced() ? 1300 : 2750);
+    const skip = (e: KeyboardEvent) => {
+      if (["Escape", "Tab", "Enter", " "].includes(e.key)) finish();
+    };
+    window.addEventListener("keydown", skip);
+    window.addEventListener("scroll", finish, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", skip);
+      window.removeEventListener("scroll", finish);
+    };
+  }, [finish]);
+  return (
+    <div className="opening" onClick={finish}>
+      <div className="reel" aria-hidden="true">
+        {[0, 1, 2].map((row) => (
+          <div className="film" key={row}>
+            {[...frames, ...frames].map((_, i) => (
+              <img
+                key={i}
+                alt=""
+                src={frames[(i + row * 4) % frames.length].thumb}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="titlecard">
+        <strong>HARSH SHARMA</strong>
+        <div>
+          <Runner />
+        </div>
+        <span>An organised collection of my beautiful chaos.</span>
+      </div>
+      <button onClick={finish}>
+        Skip intro <SkipForward size={16} />
+      </button>
+    </div>
+  );
+}
 
 export function HeroSection() {
-  const reduceMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => heroRef.current?.classList.toggle('universe-paused', !entry.isIntersecting));
-    if (heroRef.current) observer.observe(heroRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
+  const [play, setPlay] = useState(shouldPlay);
+  const finish = useCallback(() => setPlay(false), []);
   return (
-    <section
-      ref={heroRef}
-      id="home"
-      className="editorial-hero notebook-theme"
-      onPointerMove={event => {
-        if (reduceMotion || event.pointerType !== "mouse" || document.documentElement.classList.contains("reduce-motion")) return;
-        const style = event.currentTarget.style;
-        style.setProperty("--pen-x", (event.clientX / window.innerWidth - .5) * 24 + "px");
-        style.setProperty("--pen-y", (event.clientY / window.innerHeight - .5) * 20 + "px");
-      }}
-      onPointerLeave={event => {
-        event.currentTarget.style.removeProperty("--pen-x");
-        event.currentTarget.style.removeProperty("--pen-y");
-      }}
-
-    >
-      <div className="hero-noise" aria-hidden="true" />
-      <div className="paper-backdrop paper-backdrop-left" aria-hidden="true" />
-      <div className="paper-backdrop paper-backdrop-right" aria-hidden="true" />
-
-      {/* Notebook margin & grid lines */}
-      <div className="notebook-lines-overlay" aria-hidden="true" />
-
-      <div className="hero-copy">
-        <span className="editorial-index">00 / PERSONAL SYSTEM</span>
-
-        <motion.div
-          className="hero-note"
-          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="hero-note-pin" />
-          <span className="hero-kicker">HARSH SHARMA</span>
-          <span className="hero-note-line">Software Engineer | Python Developer | AI/ML Enthusiast</span>
-        </motion.div>
-
-        {/* Editorial Headline */}
-        <ShadowDuel />
-        <div className="sketch-page">
-        <motion.h1
-          className="hero-headline"
-          initial={reduceMotion ? false : { opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="headline-heavy"><ImpactWord target="ideas">ideas</ImpactWord></span>
-          <br />
-          <span className="headline-heavy">into</span>
-          <br />
-          <span className="headline-heavy">useful</span>
-          <br />
-          <span className="headline-serif"><ImpactWord target="systems">systems.</ImpactWord></span>
-        </motion.h1>
-          <CrimsonFighter />
-        </div>
-
-        {/* Personal Intro Copy */}
-        <motion.div
-          className="hero-description-block"
-          initial={reduceMotion ? false : { opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.7, delay: 0.25 }}
-        >
-          <p className="hero-description">
-            {PROFILE.bioIntro}
-          </p>
-          <p className="hero-philosophy">
-            Building reliable software, AI-powered applications, and useful products.
-          </p>
-        </motion.div>
-
-        {/* Handwritten line */}
-        <p className="handwritten-line">{PROFILE.handwrittenLine}</p>
-
-        {/* CTA Actions */}
-        <p className="primary-skills">Python · React.js · Django</p>
-        <div className="hero-actions">
-          <button
-            className="editorial-button editorial-button-dark"
-            onClick={() => scrollToSection("about")}
-          >
-            MEET HARSH <ArrowDown size={16} />
+    <>
+      {play && <Opening finish={finish} />}
+      <section id="home" className={play ? "cover" : "cover developed"}>
+        <div className="cover-meta">
+          <span>
+            <i /> Open to AI/ML &amp; software roles
+          </span>
+          <button onClick={() => setPlay(true)}>
+            <Play size={13} fill="currentColor" /> Replay intro
           </button>
-          <a
-            className="editorial-text-button"
-            href={`mailto:${PROFILE.email}`}
+        </div>
+        <h1 aria-label="Harsh Sharma">
+          <ImpactWord target="ideas">HARSH</ImpactWord>{" "}
+          <ImpactWord target="systems">SHARMA</ImpactWord>
+        </h1>
+        <div
+          className="cutout"
+          onPointerMove={(e) => {
+            if (!reduced())
+              e.currentTarget.style.setProperty(
+                "--shift",
+                (e.clientX / innerWidth - 0.5) * 16 + "px",
+              );
+          }}
+        >
+          <img
+            width={960} height={1059} style={{height:"auto"}} src={portrait.full}
+            srcSet={portrait.thumb + " 480w, " + portrait.full + " 960w"}
+            sizes="(max-width:760px) 75vw, 40vw"
+            alt={portrait.alt}
+          />
+          <svg
+            className="crown"
+            viewBox="0 0 110 66"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+            aria-hidden="true"
           >
-            LET&apos;S TALK <ArrowUpRight size={16} />
+            <path d="M18 52L7 14 38 35 54 5 67 32 99 12 89 52Q48 44 18 52ZM21 61Q53 55 84 61" />
+          </svg>
+          <Runner />
+        </div>
+        <div className="byline">
+          <span>Hey, I’m Harsh.</span>
+          <h2>
+            AI engineer &amp; <br />
+            software developer.
+          </h2>
+          <p>
+            Final-year CSE student at Parul University, class of 2027. I build
+            speech tools, AI apps and software for real-world problems.
+          </p>
+          <a href="#projects">
+            View work <ArrowDownRight size={19} />
           </a>
-          <button
-            className="editorial-text-button"
-            onClick={() => scrollToSection("projects")}
+          <a download href={PROFILE.resumePdf}>
+            Resume <Download size={16} />
+          </a>
+        </div>
+        <div className="scribbles">
+          <a href="#life">
+            Life outside
+            <br />
+            the terminal ↗
+          </a>
+          <svg
+            viewBox="0 0 180 60"
+            aria-hidden="true"
+            stroke="currentColor"
+            strokeWidth="3"
+            fill="none"
           >
-            VIEW WORK →
+            <path d="M176 2C170 48 78 76 103 26S141 69 8 36M27 22L6 36 20 55" />
+          </svg>
+          <ShadowDuel />
+          <button
+            className="restart-duel"
+            onClick={() => window.dispatchEvent(new Event("replay-duel"))}
+          >
+            ↻ Replay duel
           </button>
         </div>
-      </div>
+        <div className="cover-foot">
+          <a href="#about">01 / Meet me ↓</a>
+          <span>Vadodara, IN</span>
+          <a href={"mailto:" + PROFILE.email}>Let’s talk ↗</a>
+        </div>
+      </section>
+    </>
+  );
+}
 
-      <div className="sketch-console">
-        <HeroInterfaceVisual />
-      </div>
-
-      {/* Interactive Hand-Drawn Doodles with Cursor Parallax */}
-      <HeroDoodles />
-    </section>
+export function FireScene() {
+  return (
+    <div className="fire-scene">
+      <CrimsonFighter />
+    </div>
   );
 }

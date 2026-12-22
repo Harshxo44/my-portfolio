@@ -33,12 +33,12 @@ export const PROJECTS: Project[] = [
   {
     id: "drivemind",
     number: "01",
-    title: "DriveMind",
+    title: "Velora",
     category: "AI / AUTOMOTIVE / SYSTEMS",
     tagline: "Connected Automotive Intelligence Platform & Diagnostic Engine",
     summary: "A telemetry and diagnostic engine connecting OBD-II data to safety-focused driver guidance.",
     technologies: ["Java 21", "Spring Boot", "Android BLE", "ESP32 OBD-II", "STN1110/ELM327", "H2 / PostgreSQL"],
-    github: "https://github.com/Harshxo44/DriveMind",
+    github: "https://github.com/Harshxo44/Velora",
     isAi: true,
     archFlow: [
       { label: "1. ESP32 Dongle", sub: "OBD-II CAN Bus Ingestion" },
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
   {
     id: "estateops",
     number: "02",
-    title: "EstateOps (DriveLedger)",
+    title: "DriveLedger",
     category: "SOFTWARE / AUTOMATION / BUSINESS SYSTEMS",
     tagline: "Fleet Expense Tracker & Operations Analytics Engine",
     summary: "Cross-platform operation management turning fragmented logs into actionable financial metrics.",
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     tagline: "Water Safety & Field Diagnostic Environmental Engine",
     summary: "Field water quality sample recording, safety condition scoring, and open map visualization.",
     technologies: ["Java", "Android MVVM", "Node.js", "Express", "Firebase", "Room", "OSMdroid"],
-    github: "https://github.com/Harshxo44/Swaas_app",
+    github: "https://github.com/Harshxo44/Swaas",
     isAi: true,
     archFlow: [
       { label: "1. Field Sample", sub: "pH, TDS, Contaminants" },
@@ -161,5 +161,22 @@ export const PROJECTS: Project[] = [
         "Rubberband time-stretching audio sync pipeline"
       ],
     },
+  },
+  {
+    id: "nexusai", number: "05", title: "NexusAI", category: "AI / DOCUMENT SEARCH",
+    tagline: "Local-first chat with PDF sources",
+    summary: "Ask a question, retrieve passages from text PDFs and check the source behind an answer.",
+    technologies: ["Python", "FastAPI", "OpenAI", "Gemini"], github: "https://github.com/Harshxo44/NexusAI", isAi: true,
+    archFlow: [{label:"PDF",sub:"Local text extraction"},{label:"Retrieval",sub:"Match relevant passages"},{label:"Chat",sub:"Answers with sources"}],
+    caseStudy: {
+      problem:"It’s hard to check an answer when the original passage is buried in a PDF.",
+      idea:"I wanted to keep a document library on my own machine and make the source easy to find.",
+      architecture:"A browser chat interface talks to a Python FastAPI service. The service retrieves passages from local documents and supports optional OpenAI and Gemini adapters.",
+      implementation:"I connected PDF storage and passage retrieval to the chat interface and included a local knowledge option for use without credentials.",
+      challenges:"Text retrieval depends on extractable text. A scanned page needs OCR first.",
+      result:"The workspace supports document questions and local keyword lookup.",
+      learnings:"A useful answer needs a way back to the relevant text.",
+      keyHighlights:["Local PDF storage","Source references","Optional model providers"]
+    }
   },
 ];

@@ -1,12 +1,12 @@
 
   import { defineConfig } from 'vite';
-  import react from '@vitejs/plugin-react-swc';
   import tailwindcss from '@tailwindcss/vite';
   import path from 'path';
 
   export default defineConfig({
     base: './',
-    plugins: [react(), tailwindcss()],
+    esbuild: { jsx: 'automatic' },
+    plugins: [tailwindcss()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
@@ -53,6 +53,7 @@
     },
     build: {
       target: 'esnext',
+      rollupOptions: { output: { manualChunks: { motion: ['framer-motion'] } } },
       outDir: 'build',
     },
     server: {

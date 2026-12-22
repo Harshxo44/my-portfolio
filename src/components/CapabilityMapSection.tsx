@@ -17,7 +17,7 @@ export function CapabilityMapSection() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="editorial-index">02 / CAPABILITY MAP</span>
+        <span className="editorial-index">04 / CAPABILITY MAP</span>
         <div className="section-heading split-heading">
           <h2>Interactive <em>Capability Map.</em></h2>
           <p>

@@ -112,10 +112,12 @@ export function ShadowDuel() {
       if (visible && !paused && !still) frame = requestAnimationFrame(draw);
     }
     const restart = () => { cancelAnimationFrame(frame); previous = 0; draw(0); };
+    const replay = () => {clock.current = 0; setPaused(false); restart()};
+    window.addEventListener("replay-duel", replay);
     const observer = new MutationObserver(restart);
     observer.observe(document.documentElement, {attributes:true, attributeFilter:["class"]});
     restart();
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    return () => { window.removeEventListener("replay-duel", replay); observer.disconnect(); cancelAnimationFrame(frame); };
   }, [paused, reduced, visible]);
 
   return <div className="shadow-stage">

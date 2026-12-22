@@ -13,7 +13,7 @@ export function TutorialsSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="editorial-index">05 / TUTORIALS &amp; EXPERIMENTS</span>
+        <span className="editorial-index">07 / TUTORIALS &amp; EXPERIMENTS</span>
         <div className="section-heading split-heading">
           <h2>Learn by <em>building.</em></h2>
           <p>

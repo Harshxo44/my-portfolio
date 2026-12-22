@@ -6,7 +6,7 @@ export function ProofSection() {
   const reduceMotion = useReducedMotion();
 
   const scrollToProject = (id: string) => {
-    const el = document.getElementById("projects");
+    const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
@@ -18,11 +18,11 @@ export function ProofSection() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="editorial-index">03 / EVIDENCE &amp; PROOF</span>
+        <span className="editorial-index">05 / EVIDENCE &amp; PROOF</span>
         <div className="section-heading">
           <h2>Proof in <em>practice.</em></h2>
           <p>
-            Skills are proven by real working code, not arbitrary percentage bars. Below is direct evidence mapping capabilities to actual repositories.
+            Pick a project to see where I used each skill.
           </p>
         </div>
       </motion.div>

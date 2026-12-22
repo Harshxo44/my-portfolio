@@ -13,6 +13,6 @@ export const SITE_DATA = {
   email: "harshsharmag99@gmail.com",
   github: "https://github.com/Harshxo44",
   linkedin: "https://www.linkedin.com/in/harshxo44/",
-  instagram: "https://www.instagram.com/harshh.ok/",
+  instagram: "https://www.instagram.com/noxaell/",
   resumePdf: "/resume/Harsh_SharmaCvv.pdf",
 };

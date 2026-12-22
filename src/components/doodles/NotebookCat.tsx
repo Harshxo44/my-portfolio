@@ -80,6 +80,21 @@ function useRoamingCat(blocked: boolean, meow: () => void) {
         later(roam,3500);
       }
     }
+    function wake(){
+      schedule();
+      if (!media.matches && !document.documentElement.classList.contains("reduce-motion")) {
+        pet.animate([{scale:"1"},{scale:"1.14 .85"},{translate:"0 -12px"},{translate:"0 0"}],{duration:650});
+      }
+      sound.current();
+    }
+    function look(e:PointerEvent){
+      if (media.matches || document.documentElement.classList.contains("reduce-motion")) return;
+      const bounds=pet.getBoundingClientRect();
+      pet.style.setProperty("--look", Math.max(-3, Math.min(3,(e.clientX-bounds.left)/75))+"px");
+    }
+    window.addEventListener("pointermove",look);
+    window.addEventListener("wake-cat",wake);
+    anchor.addEventListener("click",schedule);
     const observer = new MutationObserver(schedule);
     observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
     media.addEventListener("change",schedule);
@@ -89,6 +104,9 @@ function useRoamingCat(blocked: boolean, meow: () => void) {
     schedule();
     return () => {
       reset();
+      window.removeEventListener("pointermove",look);
+      window.removeEventListener("wake-cat",wake);
+      anchor.removeEventListener("click",schedule);
       observer.disconnect();
       media.removeEventListener("change",schedule);
       document.removeEventListener("visibilitychange",schedule);
@@ -127,7 +145,7 @@ export function NotebookCat({ blocked }: { blocked: boolean }) {
             <path strokeWidth="2" fill="#b57f59" d="M43 30l5 9 1-10m5 0 1 10 5-10M22 48l10 4-9 2m57-7-9 4 9 1"/>
             <path fill="#263957" d="M21 38Q2 36 6 58Q7 69 24 67L26 63 24 40ZM82 36Q98 31 99 50Q101 62 83 65L79 60Z"/>
             <path fill="none" stroke="#86b5e9" d="M16 44Q11 54 17 61M90 41q6 9 0 17"/>
-            <path fill="none" d="M32 48q7-3 12 1m16 0 11-4"/>
+            <g className="gaze"><circle cx="38" cy="48" r="2.6"/><circle cx="65" cy="48" r="2.6"/></g>
             <path fill="#292131" d="M47 53l9-1-4 5Z"/>
             <path className="cat-mouth" fill="#3a1e28" d="M52 58L65 61Q54 80 40 61Z"/>
             <path className="cat-mouth" stroke="#ec8269" d="M49 67l6-1"/>

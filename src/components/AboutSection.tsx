@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 import profilePhoto from "@/Assets/profile photo.webp";
-import photoOne from "@/Assets/1 image.webp";
-import photoTwo from "@/Assets/2.webp";
-import photoThree from "@/Assets/3.webp";
+import photoOne from "@/Assets/frames/bike-480.webp";
+import photoTwo from "@/Assets/frames/hat-480.webp";
+import photoThree from "@/Assets/frames/blue-480.webp";
 
 export function AboutSection() {
   const reduceMotion = useReducedMotion();
@@ -73,7 +73,11 @@ export function AboutSection() {
               </p>
             </div>
 
-            {/* Evidence & Status Blocks */}
+            <ol className="towns" aria-label="My journey">
+              <li>Dahod<small>Home</small></li>
+              <li>Vadodara<small>Parul University</small></li>
+              <li>2027<small>Expected graduation</small></li>
+            </ol>
             <div className="scrapbook-facts-grid">
               <div className="fact-card">
                 <span className="fact-badge">NOW</span>
@@ -94,7 +98,7 @@ export function AboutSection() {
               <div className="fact-card">
                 <span className="fact-badge">CURRENTLY BUILDING</span>
                 <div className="fact-details">
-                  <strong>DriveMind, EstateOps &amp; Selected Experiments</strong>
+                  <strong>Velora, NexusAI &amp; Selected Experiments</strong>
                   <small>Exploring voice, vision &amp; telemetry</small>
                 </div>
               </div>
@@ -108,7 +112,7 @@ export function AboutSection() {
               whileHover={reduceMotion ? undefined : { y: -6, rotate: -2 }}
             >
               <div className="snapshot-frame snapshot-photo-frame">
-                <img loading="lazy" decoding="async" src={photoOne} alt="Harsh Sharma enjoying a rainy evening" />
+                <img loading="lazy" decoding="async" src={photoOne} alt="Harsh Sharma beside a motorcycle" />
                 <span className="snapshot-number">01</span>
               </div>
               <span>finding ideas in unexpected places</span>

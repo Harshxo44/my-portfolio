@@ -13,7 +13,7 @@ export function ResumeSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="editorial-index">06 / RESUME &amp; QUALIFICATIONS</span>
+        <span className="editorial-index">08 / RESUME &amp; QUALIFICATIONS</span>
         <div className="section-heading">
           <h2>Resume &amp; <em>Certifications.</em></h2>
           <p>
@@ -22,7 +22,7 @@ export function ResumeSection() {
         </div>
       </motion.div>
 
-      <div className="resume-grid">
+      <div id="archive" className="resume-grid">
         {/* Main Resume Overview Card */}
         <div className="resume-main-card">
           <div className="resume-card-header">
