@@ -90,6 +90,7 @@ export function ShadowDuel() {
   useEffect(()=>{const io=new IntersectionObserver(([e])=>show(e.isIntersecting));io.observe(scene.current!);return ()=>io.disconnect()},[]);
   const [paused, setPaused] = useState(false);
   const clock = useRef(0);
+  const manualReplay = useRef(false);
   useEffect(() => {
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     const [left, right, burst] = Array.from(scene.current!.children) as SVGGElement[];
@@ -111,7 +112,7 @@ export function ShadowDuel() {
       counter(t);
       const hit = t >= 4.97 ? 4.97 : t >= 2.94 ? 2.94 : 1.68;
       if (previous && visible && !paused && !still && previousTime < hit && t >= hit && t-hit < .1) {
-        if(hit===4.97 && scene.current!.closest('[data-mode="hat"]')) impact(scene.current!, "ideas", true);
+        if(hit===4.97 && manualReplay.current) { impact(scene.current!, "ideas", true); manualReplay.current=false; }
       }
       previousTime = t;
       const age = (t-hit)/.32;
@@ -120,7 +121,7 @@ export function ShadowDuel() {
       if (visible && !paused && !still) frame = requestAnimationFrame(draw);
     }
     const restart = () => { clearTimeout(rest); cancelAnimationFrame(frame); previous = 0; draw(0); };
-    const replay = () => {clock.current = 0; setPaused(false); restart()};
+    const replay = () => {manualReplay.current=true; clock.current = 0; setPaused(false); restart()};
     reduced.addEventListener("change", restart);
     document.addEventListener("visibilitychange",restart);
     window.addEventListener("replay-duel", replay);

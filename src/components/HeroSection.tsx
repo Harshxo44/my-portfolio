@@ -1,10 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import {
   ArrowDownRight,
-  Camera,
-  Cloud,
   Network,
-  Zap,
   Download,
   Play,
   SkipForward,
@@ -12,19 +9,10 @@ import {
 import { PROFILE } from "@/data/profile";
 import { frames } from "@/data/frames";
 import { ImpactWord } from "./doodles/FightImpact";
-
 import { ShadowDuel } from "./doodles/ShadowDuel";
-
-import {
-  LivingShadow,
-  ShoulderCat,
-  silhouette,
-  useStage,
-} from "./doodles/LivingShadow";
+import { ShoulderCat, silhouette, useStage } from "./doodles/PortraitDetails";
 import { Vinyl, useMusic } from "./doodles/ListeningRoom";
-const reduced = () =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches ||
-  document.documentElement.classList.contains("reduce-motion");
+
 export function Runner() {
   return (
     <svg className="ink-runner" viewBox="0 0 60 65" aria-hidden="true">
@@ -42,80 +30,27 @@ export function Runner() {
   );
 }
 
-const modes = [
-  {
-    label: "Engineer",
-    slug: "portrait",
-    icon: Network,
-    note: "if (curious) build();",
-    outline: silhouette,
-  },
-  {
-    label: "Artist",
-    slug: "bike",
-    icon: Camera,
-    note: "one more frame",
-    outline:
-      "M94 530L102 467 91 425 99 387Q64 332 49 284Q46 241 80 230L119 201 121 186Q90 171 91 134Q77 119 99 78Q120 36 159 32Q226 10 248 42Q273 66 266 94L276 120 264 125 269 143Q277 161 253 165L228 169 220 188Q290 193 312 221Q386 294 395 356Q391 396 321 389L330 495 347 530Z",
-  },
-  {
-    label: "Human",
-    slug: "road",
-    icon: Cloud,
-    note: "still figuring it out",
-    outline:
-      "M0 530Q17 437 102 409L123 368 149 354Q110 347 111 274L96 195Q97 149 132 124Q172 68 245 66Q308 55 358 71Q406 79 388 141Q414 174 363 219L391 253 372 258 363 274 370 280 364 291Q381 334 335 335L291 342Q404 382 441 530Z",
-  },
-  {
-    label: "Chaos",
-    slug: "hat",
-    icon: Zap,
-    note: "what could go wrong?",
-    outline:
-      "M166 530L167 497Q98 500 138 340Q143 294 194 261L202 229 178 198 117 174 159 130 186 121 232 3 266 102Q327 91 347 126Q362 172 277 192L280 220 353 253Q388 307 350 489L355 530Z",
-  },
-];
-function Photograph({ index }: { index: number }) {
-  const { slug, outline } = modes[index];
-  const photo = frames.find((f) => f.slug === slug)!;
-  if (index === 0)
-    return (
-      <img
-        className="real"
-        width={960}
-        height={1059}
-        src={photo.full}
-        srcSet={photo.thumb + " 480w, " + photo.full + " 960w"}
-        sizes="(max-width:760px) 75vw, 40vw"
-        alt={photo.alt}
-      />
-    );
-  // Clip only the background. Uniform scales retain the original proportions.
-  const [x, y, w, h] = [
-    [0, 0, 0, 0],
-    [-277, -370, 900, 1202],
-    [-7, -46, 584, 578],
-    [-53, -112, 555, 677],
-  ][index];
+const portrait = frames.find(({ slug }) => slug === "mirror")!;
+const portraitViewBox = "34 250 834 921";
+
+function Photograph() {
   return (
     <svg
       className="real"
-      viewBox="0 0 480 530"
+      viewBox={portraitViewBox}
       role="img"
-      aria-label={photo.alt}
+      aria-label={portrait.alt}
     >
       <defs>
-        <clipPath id="solo-frame">
-          <path d={outline} />
+        <clipPath id="portrait-edge">
+          <path d={silhouette} clipRule="evenodd" />
         </clipPath>
       </defs>
       <image
-        href={photo.full}
-        x={x}
-        y={y}
-        width={w}
-        height={h}
-        clipPath="url(#solo-frame)"
+        href={portrait.full}
+        width="960"
+        height="1280"
+        clipPath="url(#portrait-edge)"
       />
     </svg>
   );
@@ -123,11 +58,9 @@ function Photograph({ index }: { index: number }) {
 
 export function HeroSection() {
   const [intro, play] = useState(false);
-  const [index, select] = useState(0);
   const [action, act] = useState("");
   const stage = useRef<HTMLElement>(null);
   const { playing } = useMusic();
-  const mode = modes[index];
   useStage(stage);
   useEffect(() => {
     if (!intro) return;
@@ -146,12 +79,7 @@ export function HeroSection() {
     const timer = setTimeout(() => act(""), 1450);
     return () => clearTimeout(timer);
   }, [action]);
-  function change(i: number) {
-    play(false);
-    select(i);
-    act(["wave", "peace", "peek", "dodge"][i]);
-  }
-  function track(e: React.PointerEvent<HTMLButtonElement>) {
+  function track(e: React.PointerEvent<HTMLDivElement>) {
     const el = e.currentTarget,
       box = el.getBoundingClientRect();
     const x = (e.clientX - box.left) / box.width,
@@ -159,16 +87,12 @@ export function HeroSection() {
     const zone =
       y < 0.39 ? "head" : y > 0.78 ? "code" : x < 0.43 ? "shoulder" : "heart";
     if (el.dataset.zone !== zone) el.dataset.zone = zone;
-    if (reduced()) return;
-    el.style.setProperty("--eye-x", (x - 0.5) * 8 + "px");
-    el.style.setProperty("--eye-y", (y - 0.5) * 10 + "px");
   }
   return (
     <section
       id="home"
       ref={stage}
       className={"cover " + (intro ? "sketching" : "settled")}
-      data-mode={mode.slug}
       data-action={action}
       data-music={playing}
     >
@@ -181,10 +105,7 @@ export function HeroSection() {
         <button
           className="intro-control"
           aria-label={intro ? "Skip intro" : "Replay intro"}
-          onClick={() => {
-            if (!intro) select(0);
-            play(!intro);
-          }}
+          onClick={() => play(!intro)}
         >
           {intro ? (
             <>
@@ -204,23 +125,18 @@ export function HeroSection() {
         <ImpactWord target="systems">SHARMA</ImpactWord>
         <Runner />
       </h1>
-      <button
+      <div
         className="cutout"
-        aria-label={"Switch portrait to " + modes[(index + 1) % 4].label}
-        onClick={() => change((index + 1) % 4)}
         onPointerMove={track}
         onPointerDown={track}
         onPointerLeave={(e) => {
           delete e.currentTarget.dataset.zone;
-          e.currentTarget.style.removeProperty("--eye-x");
-          e.currentTarget.style.removeProperty("--eye-y");
         }}
       >
-        <LivingShadow />
         <span className="flyby" aria-hidden="true">
           ➤
         </span>
-        <Photograph key={index} index={index} />
+        <Photograph />
         <svg
           viewBox="0 0 480 530"
           className="sketch-ink"
@@ -230,16 +146,19 @@ export function HeroSection() {
           strokeWidth="3"
           strokeLinecap="round"
         >
-          <path
-            key={index}
-            className="portrait-line"
-            pathLength="1"
-            d={mode.outline}
-          />
-          <path className="heart" d="M218 340h25l8-16 9 37 9-28 6 7h24" />
+          <svg viewBox={portraitViewBox}>
+            <path
+              className="portrait-line"
+              pathLength="1"
+              d={silhouette}
+              strokeWidth="5"
+            />
+          </svg>
+          <path className="heart" d="M199 215h25l8-16 9 37 9-28 6 7h24" />
           <path
             className="little-crown"
             pathLength="1"
+            transform="translate(-12 20)"
             d="M190 6L163 -38 205 -23 214 -62 243 -32 271 -60 266 -13Q227 -11 190 6ZM192 14Q222 1 270 -5"
           />
           <path
@@ -249,8 +168,8 @@ export function HeroSection() {
         </svg>
         <ShoulderCat />
         <span className="thought" aria-hidden="true">
-          <mode.icon />
-          {mode.note}
+          <Network />
+          if (curious) build();
         </span>
         <span className="code-note" aria-hidden="true">
           &lt;/&gt;_
@@ -263,7 +182,7 @@ export function HeroSection() {
             <Runner />✎
           </span>
         )}
-      </button>
+      </div>
       <div className="byline">
         <span>Hey, I’m Harsh.</span>
         <h2>
@@ -301,17 +220,6 @@ export function HeroSection() {
       </div>
       <div className="cover-foot">
         <a href="#about">Meet me ↓</a>
-        <div role="group" aria-label="Personality">
-          {modes.map((m, i) => (
-            <button
-              key={m.slug}
-              aria-pressed={i === index}
-              onClick={() => change(i)}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
         <a href={"mailto:" + PROFILE.email}>Let’s talk ↗</a>
       </div>
       {intro && (
