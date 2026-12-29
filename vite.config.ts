@@ -6,7 +6,20 @@
   export default defineConfig({
     base: './',
     esbuild: { jsx: 'automatic' },
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: 'static-pages-csp',
+        apply: 'build',
+        transformIndexHtml() {
+          return [{
+            tag: 'meta',
+            attrs: { 'http-equiv': 'Content-Security-Policy', content: "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'none'" },
+            injectTo: 'head-prepend' as const,
+          }];
+        },
+      },
+    ],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
@@ -56,6 +69,8 @@
       outDir: 'build',
     },
     server: {
+      host: "127.0.0.1",
+      cors: false,
       port: 3000,
       open: true,
     },

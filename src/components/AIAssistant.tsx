@@ -152,7 +152,7 @@ export function AIAssistant() {
 
   const handleSend = (textToSend?: string) => {
     const messageText = textToSend || query;
-    if (!messageText.trim()) return;
+    if (isTyping || messageText.length > 1000 || !messageText.trim()) return;
 
     const userMsg: Message = {
       id: Date.now().toString(),
@@ -161,7 +161,7 @@ export function AIAssistant() {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
-    setMessages((prev) => [...prev, userMsg]);
+    setMessages((prev) => [...prev.slice(-49), userMsg]);
     if (!textToSend) setQuery("");
     setIsTyping(true);
 
@@ -174,7 +174,7 @@ export function AIAssistant() {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         metadata: response.metadata,
       };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) => [...prev.slice(-49), assistantMsg]);
       setIsTyping(false);
     }, 400);
   };
@@ -353,7 +353,7 @@ export function AIAssistant() {
               className="flex items-center gap-3"
             >
               <div className="relative flex-1">
-                <input
+                <input maxLength={1000}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}

@@ -116,7 +116,7 @@ export function HeroInterfaceVisual() {
         }}
       >
         <label htmlFor="hero-command">harsh ~ $</label>
-        <input
+        <input maxLength={256}
           id="hero-command"
           disabled={step < 4}
           placeholder={step < 4 ? "Booting…" : "Type help to explore"}

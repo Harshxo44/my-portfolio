@@ -116,7 +116,7 @@ export function DeveloperDetails() {
               }}
             >
               <label htmlFor="terminal-input">Command</label>
-              <input
+              <input maxLength={256}
                 id="terminal-input"
                 autoComplete="off"
                 value={input}

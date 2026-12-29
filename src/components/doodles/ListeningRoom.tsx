@@ -19,10 +19,8 @@ export const useMusic = () => useContext(Music);
 export function MusicProvider({ children }: { children: ReactNode }) {
   const [volume, setVolume] = useState(() => {
     try {
-      return Math.min(
-        1,
-        Math.max(0, Number(localStorage.getItem("hs-volume") ?? 0.5)),
-      );
+      const stored = Number(localStorage.getItem("hs-volume") ?? 0.5);
+      return Number.isFinite(stored) ? Math.min(1, Math.max(0, stored)) : 0.5;
     } catch {
       return 0.5;
     }

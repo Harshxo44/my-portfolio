@@ -1,0 +1,1 @@
+try{document.documentElement.classList.toggle('reduce-motion',localStorage.getItem('reduce-motion')==='true');const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:'dark'}catch{document.documentElement.dataset.theme='dark'}

@@ -2,8 +2,9 @@
   <!DOCTYPE html>
   <html lang="en">
     <head>
+      <meta name="referrer" content="no-referrer">
     <meta name="description" content="Harsh Sharma — Software Engineer, Python Developer and AI/ML Enthusiast. Explore projects, experience and resume.">
-    <script>try{document.documentElement.classList.toggle('reduce-motion',localStorage.getItem('reduce-motion')==='true');const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+    <script src="./theme.js"></script>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Harsh Sharma</title>
@@ -22,31 +23,7 @@
           <button type="button">Skip intro ↗</button>
         </div>
       </template>
-      <script>
-        // Start on first paint while the application downloads.
-        (() => {
-          if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches ||
-              document.documentElement.classList.contains("reduce-motion")) return;
-          try {
-            if (sessionStorage.getItem("hs-first-reel")) return;
-            sessionStorage.setItem("hs-first-reel", "1");
-          } catch { return; }
-
-          const reel = document.getElementById("reel-template").content.firstElementChild;
-          const events = new AbortController();
-          const timer = setTimeout(finish, 950);
-          function finish() {
-            clearTimeout(timer);
-            events.abort();
-            reel.remove();
-          }
-          reel.addEventListener("click", finish, {signal: events.signal});
-          for (const type of ["keydown", "scroll", "wheel", "touchmove"]) {
-            window.addEventListener(type, finish, {passive: true, signal: events.signal});
-          }
-          document.body.prepend(reel);
-        })();
-      </script>
+      <script src="./intro.js"></script>
       <div id="root"></div>
       <script type="module" src="/src/main.tsx"></script>
     </body>
